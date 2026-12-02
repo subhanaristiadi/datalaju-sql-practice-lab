@@ -1,0 +1,1815 @@
+[
+  {
+    "id": "DL-01",
+    "title": "Distribusi perusahaan",
+    "title_en": "Company distribution",
+    "topic": "Perusahaan & Akuisisi",
+    "topic_en": "Company & Acquisition",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa jumlah perusahaan berdasarkan industri, ukuran perusahaan, kota, dan plan?",
+    "business_question_en": "How many companies are there by industry, company size, city, and plan?",
+    "required_tables": [
+      "companies"
+    ],
+    "expected_output": [
+      "dimension",
+      "category",
+      "company_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Satu baris per kategori pada empat distribusi terpisah; dimension memakai nama kolom asli.",
+    "limitations_en": "One row per category in four separate distributions; use the original column name as dimension.",
+    "source_question": 1
+  },
+  {
+    "id": "DL-02",
+    "title": "Volume channel akuisisi",
+    "title_en": "Acquisition channel volume",
+    "topic": "Perusahaan & Akuisisi",
+    "topic_en": "Company & Acquisition",
+    "difficulty": "Beginner",
+    "business_question": "Acquisition source mana yang menghasilkan perusahaan paling banyak?",
+    "business_question_en": "Which acquisition sources bring in the most companies?",
+    "required_tables": [
+      "companies"
+    ],
+    "expected_output": [
+      "acquisition_source",
+      "company_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Tampilkan seluruh channel, satu baris per acquisition_source.",
+    "limitations_en": "Return every channel, one row per acquisition_source.",
+    "source_question": 2
+  },
+  {
+    "id": "DL-03",
+    "title": "MRR menurut channel",
+    "title_en": "MRR by acquisition channel",
+    "topic": "Perusahaan & Akuisisi",
+    "topic_en": "Company & Acquisition",
+    "difficulty": "Beginner",
+    "business_question": "Acquisition source mana yang menghasilkan MRR rata-rata/total tertinggi?",
+    "business_question_en": "Which acquisition sources generate the highest average and total MRR?",
+    "required_tables": [
+      "companies"
+    ],
+    "expected_output": [
+      "acquisition_source",
+      "total_mrr",
+      "avg_mrr"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Gunakan MRR master companies; rata-rata dibulatkan 2 desimal. Seluruh channel.",
+    "limitations_en": "Use company master MRR; round the average to 2 decimals. Include all channels.",
+    "source_question": 3
+  },
+  {
+    "id": "DL-04",
+    "title": "Kontribusi MRR industri",
+    "title_en": "Industry MRR contribution",
+    "topic": "Perusahaan & Akuisisi",
+    "topic_en": "Company & Acquisition",
+    "difficulty": "Intermediate",
+    "business_question": "Industri mana yang memiliki kontribusi MRR terbesar?",
+    "business_question_en": "Which industries contribute the most MRR?",
+    "required_tables": [
+      "companies"
+    ],
+    "expected_output": [
+      "industry",
+      "total_mrr",
+      "mrr_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Seluruh industri; pangsa persen terhadap total MRR companies, 2 desimal.",
+    "limitations_en": "All industries; percentage share of total company MRR, rounded to 2 decimals.",
+    "source_question": 4
+  },
+  {
+    "id": "DL-05",
+    "title": "Ukuran perusahaan dan plan",
+    "title_en": "Company size and plan",
+    "topic": "Perusahaan & Akuisisi",
+    "topic_en": "Company & Acquisition",
+    "difficulty": "Beginner",
+    "business_question": "Apakah company size tertentu lebih banyak menggunakan plan tertentu?",
+    "business_question_en": "Do companies of certain sizes use particular plans more often?",
+    "required_tables": [
+      "companies"
+    ],
+    "expected_output": [
+      "company_size",
+      "plan_type",
+      "company_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Satu baris per kombinasi company_size dan plan_type yang ada.",
+    "limitations_en": "One row per observed company_size and plan_type combination.",
+    "source_question": 5
+  },
+  {
+    "id": "DL-06",
+    "title": "Tren signup bulanan",
+    "title_en": "Monthly signup trend",
+    "topic": "Perusahaan & Akuisisi",
+    "topic_en": "Company & Acquisition",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana tren signup perusahaan dari waktu ke waktu?",
+    "business_question_en": "How do company signups change over time?",
+    "required_tables": [
+      "companies"
+    ],
+    "expected_output": [
+      "month",
+      "company_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Satu baris per bulan signup yang memiliki data; month bertipe date.",
+    "limitations_en": "One row per observed signup month; month is a date.",
+    "source_question": 6
+  },
+  {
+    "id": "DL-07",
+    "title": "Perusahaan dan MRR per kota",
+    "title_en": "Companies and MRR by city",
+    "topic": "Perusahaan & Akuisisi",
+    "topic_en": "Company & Acquisition",
+    "difficulty": "Beginner",
+    "business_question": "Kota mana yang memiliki jumlah perusahaan dan MRR terbesar?",
+    "business_question_en": "Which cities have the most companies and the highest MRR?",
+    "required_tables": [
+      "companies"
+    ],
+    "expected_output": [
+      "city",
+      "company_count",
+      "total_mrr"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Seluruh kota, MRR dari companies.",
+    "limitations_en": "All cities, using MRR from companies.",
+    "source_question": 7
+  },
+  {
+    "id": "DL-08",
+    "title": "Kekuatan channel per segmen",
+    "title_en": "Acquisition channels by segment",
+    "topic": "Perusahaan & Akuisisi",
+    "topic_en": "Company & Acquisition",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah channel acquisition tertentu lebih kuat pada industri atau company size tertentu?",
+    "business_question_en": "Are certain acquisition channels stronger in particular industries or company sizes?",
+    "required_tables": [
+      "companies"
+    ],
+    "expected_output": [
+      "dimension",
+      "segment",
+      "acquisition_source",
+      "company_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Dua distribusi terpisah, dimension industry atau company_size; tampilkan kombinasi yang ada.",
+    "limitations_en": "Two separate distributions, dimension industry or company_size; include observed combinations.",
+    "source_question": 8
+  },
+  {
+    "id": "DL-09",
+    "title": "Status subscription",
+    "title_en": "Subscription statuses",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Beginner",
+    "business_question": "Berapa jumlah subscription active, paused, dan churned?",
+    "business_question_en": "How many subscriptions are active, paused, and churned?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "status",
+      "subscription_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Satu baris per status.",
+    "limitations_en": "One row per status.",
+    "source_question": 9
+  },
+  {
+    "id": "DL-10",
+    "title": "MRR aktif per plan",
+    "title_en": "Active MRR by plan",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa total MRR aktif dan bagaimana komposisinya menurut plan?",
+    "business_question_en": "What is total active MRR and its composition by plan?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "plan_type",
+      "active_mrr",
+      "mrr_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Hanya subscription active; pangsa terhadap total MRR aktif, 2 desimal.",
+    "limitations_en": "Only active subscriptions; share of total active MRR, 2 decimals.",
+    "source_question": 10
+  },
+  {
+    "id": "DL-11",
+    "title": "Peringkat MRR plan",
+    "title_en": "Plan MRR ranking",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Intermediate",
+    "business_question": "Plan mana yang menghasilkan MRR terbesar?",
+    "business_question_en": "Which plans generate the most MRR?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "plan_type",
+      "total_mrr",
+      "mrr_rank"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Gunakan semua status subscription; MRR tercatat, bukan MRR aktif. Ranking dense.",
+    "limitations_en": "Use all subscription statuses; recorded MRR, not active MRR. Use dense ranking.",
+    "source_question": 11
+  },
+  {
+    "id": "DL-12",
+    "title": "MRR rata-rata subscription",
+    "title_en": "Average subscription MRR",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Beginner",
+    "business_question": "Berapa rata-rata MRR per subscription berdasarkan plan?",
+    "business_question_en": "What is average MRR per subscription for each plan?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "plan_type",
+      "subscription_count",
+      "avg_mrr"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Semua subscription termasuk MRR nol; 2 desimal.",
+    "limitations_en": "All subscriptions including zero MRR; 2 decimals.",
+    "source_question": 12
+  },
+  {
+    "id": "DL-13",
+    "title": "Tren subscription baru dan churn",
+    "title_en": "New subscriptions and churn trends",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana tren subscription baru dan churned dari waktu ke waktu?",
+    "business_question_en": "How do new and churned subscriptions change over time?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "month",
+      "new_subscriptions",
+      "churned_subscriptions"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Gabungkan bulan start_date semua subscription dan end_date churned yang tidak NULL. Hanya bulan teramati; nilai yang absen menjadi nol.",
+    "limitations_en": "Combine start months of all subscriptions and non-NULL end months of churned subscriptions. Observed months only; missing counts become zero.",
+    "source_question": 13
+  },
+  {
+    "id": "DL-14",
+    "title": "Churn rate per plan",
+    "title_en": "Churn rate by plan",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa churn rate berdasarkan plan?",
+    "business_question_en": "What is the churn rate for each plan?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "plan_type",
+      "subscriptions",
+      "churned",
+      "churn_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Snapshot churn rate = churned / semua subscription per plan × 100, 2 desimal; bukan churn rate bulanan.",
+    "limitations_en": "Snapshot churn rate = churned / all subscriptions per plan × 100, 2 decimals; not a monthly churn rate.",
+    "source_question": 14
+  },
+  {
+    "id": "DL-15",
+    "title": "Alasan churn",
+    "title_en": "Churn reasons",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Beginner",
+    "business_question": "Alasan churn apa yang paling sering muncul?",
+    "business_question_en": "Which churn reasons occur most often?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "churn_reason",
+      "subscription_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Hanya churned; alasan NULL diberi label unknown, terpisah dari no_reason.",
+    "limitations_en": "Churned only; label NULL reasons unknown, separate from no_reason.",
+    "source_question": 15
+  },
+  {
+    "id": "DL-16",
+    "title": "Alasan churn lintas segmen",
+    "title_en": "Churn reasons across segments",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah churn reason berbeda menurut plan, industri, atau company size?",
+    "business_question_en": "Do churn reasons vary by plan, industry, or company size?",
+    "required_tables": [
+      "companies",
+      "subscriptions"
+    ],
+    "expected_output": [
+      "dimension",
+      "segment",
+      "churn_reason",
+      "subscription_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Tiga distribusi terpisah; grain subscription churned, NULL reason menjadi unknown.",
+    "limitations_en": "Three separate distributions; grain is churned subscription, NULL reason becomes unknown.",
+    "source_question": 16
+  },
+  {
+    "id": "DL-17",
+    "title": "MRR dan pola churn",
+    "title_en": "MRR and churn patterns",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah subscription dengan MRR lebih tinggi menunjukkan pola churn yang berbeda?",
+    "business_question_en": "Do higher-MRR subscriptions show different churn patterns?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "mrr_idr",
+      "subscriptions",
+      "churned",
+      "churn_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Satu baris per nilai MRR subscription, churn_pct 2 desimal. Hubungan deskriptif.",
+    "limitations_en": "One row per subscription MRR value, churn_pct to 2 decimals. Descriptive association.",
+    "source_question": 17
+  },
+  {
+    "id": "DL-18",
+    "title": "Durasi sebelum churn",
+    "title_en": "Duration before churn",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Beginner",
+    "business_question": "Berapa lama rata-rata subscription bertahan sebelum churn? Gunakan `start_date` dan `end_date` hanya untuk subscription yang memiliki kedua tanggal.",
+    "business_question_en": "How long do subscriptions last before churn? Use only rows with both start and end dates.",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "plan_type",
+      "subscriptions",
+      "avg_days"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Per plan; end_date minus start_date dalam hari, 2 desimal. Jangan diam-diam membuang durasi negatif: audit terpisah.",
+    "limitations_en": "By plan; end_date minus start_date in days, 2 decimals. Retain negative durations for a separate audit.",
+    "source_question": 18
+  },
+  {
+    "id": "DL-19",
+    "title": "Konversi trial teramati",
+    "title_en": "Observed trial conversion",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa proporsi subscription yang berasal dari trial dan kemudian menjadi active/churned berdasarkan tanggal yang tersedia?",
+    "business_question_en": "What proportion of subscriptions with trial dates become active or churned?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "status",
+      "subscriptions",
+      "trial_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Populasi proxy: trial_start dan trial_end lengkap, trial_end >= trial_start, start_date >= trial_end. Tampilkan seluruh status termasuk paused, persen dari populasi ini, 2 desimal. Bukan riwayat konversi aktual.",
+    "limitations_en": "Proxy cohort: complete trial dates, trial_end >= trial_start, start_date >= trial_end. Include all statuses, including paused; percent of this cohort, 2 decimals. Not an actual conversion history.",
+    "source_question": 19
+  },
+  {
+    "id": "DL-20",
+    "title": "Segmen berisiko churn",
+    "title_en": "Segments with observed churn risk",
+    "topic": "Subscription & MRR",
+    "topic_en": "Subscription & MRR",
+    "difficulty": "Advanced",
+    "business_question": "Segmen perusahaan mana yang paling berisiko churn?",
+    "business_question_en": "Which company segments appear most at risk of churn?",
+    "required_tables": [
+      "companies",
+      "subscriptions"
+    ],
+    "expected_output": [
+      "industry",
+      "company_size",
+      "subscriptions",
+      "churned",
+      "churn_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Grain subscription; segmen industry × company_size dengan minimal 3 subscription. Risiko adalah proporsi churn teramati, bukan prediksi; 2 desimal.",
+    "limitations_en": "Subscription grain; industry × company_size segments with at least 3 subscriptions. Risk means observed churn share, not a prediction; 2 decimals.",
+    "source_question": 20
+  },
+  {
+    "id": "DL-21",
+    "title": "Nilai payment per status",
+    "title_en": "Payment amounts by status",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Beginner",
+    "business_question": "Berapa total nilai payment berdasarkan status?",
+    "business_question_en": "What is total payment value by status?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "status",
+      "payment_count",
+      "total_amount"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Seluruh attempt; hanya success boleh ditafsirkan sebagai cash collected.",
+    "limitations_en": "All attempts; only success represents collected cash.",
+    "source_question": 21
+  },
+  {
+    "id": "DL-22",
+    "title": "Successful payment bulanan",
+    "title_en": "Monthly successful payments",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Beginner",
+    "business_question": "Berapa total successful payment dan tren bulanannya?",
+    "business_question_en": "What are total successful payments and their monthly trend?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "month",
+      "payment_count",
+      "revenue"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Hanya success, satu baris per bulan teramati; total dapat diperoleh dengan menjumlahkan seluruh bulan.",
+    "limitations_en": "Success only, one row per observed month; sum all months to get the total.",
+    "source_question": 22
+  },
+  {
+    "id": "DL-23",
+    "title": "Payment success rate",
+    "title_en": "Payment success rate",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa payment success rate secara keseluruhan dan berdasarkan payment method?",
+    "business_question_en": "What is the payment success rate overall and by payment method?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "payment_method",
+      "attempts",
+      "successes",
+      "success_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Denominator semua attempt termasuk pending; tambahkan payment_method all untuk total. Persen 2 desimal.",
+    "limitations_en": "Denominator includes every attempt, including pending; add payment_method all for the overall row. Percent to 2 decimals.",
+    "source_question": 23
+  },
+  {
+    "id": "DL-24",
+    "title": "Popularitas metode pembayaran",
+    "title_en": "Payment method popularity",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Beginner",
+    "business_question": "Payment method mana yang paling banyak digunakan?",
+    "business_question_en": "Which payment methods are most commonly used?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "payment_method",
+      "attempts"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Semua status payment.",
+    "limitations_en": "All payment statuses.",
+    "source_question": 24
+  },
+  {
+    "id": "DL-25",
+    "title": "Failure rate metode pembayaran",
+    "title_en": "Payment failure rates",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Beginner",
+    "business_question": "Apakah payment method tertentu memiliki failure rate lebih tinggi?",
+    "business_question_en": "Do some payment methods have higher failure rates?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "payment_method",
+      "attempts",
+      "failed",
+      "failure_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Failed / seluruh attempt termasuk pending × 100; 2 desimal.",
+    "limitations_en": "Failed / all attempts including pending × 100; 2 decimals.",
+    "source_question": 25
+  },
+  {
+    "id": "DL-26",
+    "title": "Rata-rata payment per plan",
+    "title_en": "Average payment by plan",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa nilai rata-rata successful payment berdasarkan plan?",
+    "business_question_en": "What is the average successful payment amount by plan?",
+    "required_tables": [
+      "subscriptions",
+      "payments"
+    ],
+    "expected_output": [
+      "plan_type",
+      "payment_count",
+      "avg_amount"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Plan ditentukan oleh sub_id, meskipun company_id payment berbeda. Audit mismatch terpisah; rata-rata 2 desimal.",
+    "limitations_en": "Attribute plan using sub_id even if the payment company_id differs. Audit mismatches separately; average to 2 decimals.",
+    "source_question": 26
+  },
+  {
+    "id": "DL-27",
+    "title": "Perusahaan dengan payment terbesar",
+    "title_en": "Companies with the most collected cash",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Intermediate",
+    "business_question": "Perusahaan mana yang memiliki successful payment terbesar secara agregat?",
+    "business_question_en": "Which companies have the largest total successful payments?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "company_id",
+      "payment_count",
+      "revenue"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Top 10 berdasarkan company_id pada payments; urut revenue turun, company_id naik untuk tie.",
+    "limitations_en": "Top 10 by company_id recorded on payments; revenue descending, company_id ascending to break ties.",
+    "source_question": 27
+  },
+  {
+    "id": "DL-28",
+    "title": "MRR tanpa successful payment",
+    "title_en": "MRR without successful payments",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah terdapat subscription/company dengan MRR tetapi tidak memiliki successful payment?",
+    "business_question_en": "Are there subscriptions or companies with MRR but no successful payments?",
+    "required_tables": [
+      "companies",
+      "subscriptions",
+      "payments"
+    ],
+    "expected_output": [
+      "entity_type",
+      "entity_id",
+      "mrr_idr"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Semua status subscription; periksa pembayaran per sub_id dan per company_id secara terpisah. MRR > 0.",
+    "limitations_en": "All subscription statuses; check payments by sub_id and by company_id independently. MRR > 0.",
+    "source_question": 28
+  },
+  {
+    "id": "DL-29",
+    "title": "Audit pemetaan payment",
+    "title_en": "Payment mapping audit",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah terdapat payment yang tidak dapat dipetakan dengan baik ke subscription/company?",
+    "business_question_en": "Are there payments that cannot be mapped correctly to subscriptions or companies?",
+    "required_tables": [
+      "companies",
+      "subscriptions",
+      "payments"
+    ],
+    "expected_output": [
+      "payment_id",
+      "sub_id",
+      "company_id",
+      "subscription_company_id",
+      "issue"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Satu baris per payment bermasalah. Prioritas issue: missing_subscription, missing_company, company_mismatch.",
+    "limitations_en": "One row per problematic payment. Issue precedence: missing_subscription, missing_company, company_mismatch.",
+    "source_question": 29
+  },
+  {
+    "id": "DL-30",
+    "title": "Success payment dan status subscription",
+    "title_en": "Payment success and subscription status",
+    "topic": "Pembayaran & Revenue",
+    "topic_en": "Payments & Revenue",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana hubungan antara payment success dan subscription status?",
+    "business_question_en": "How is payment success related to subscription status?",
+    "required_tables": [
+      "subscriptions",
+      "payments"
+    ],
+    "expected_output": [
+      "subscription_status",
+      "attempts",
+      "successes",
+      "success_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Join hanya melalui sub_id; denominator seluruh attempt pada status tersebut, 2 desimal.",
+    "limitations_en": "Join through sub_id only; denominator is every attempt for that status, 2 decimals.",
+    "source_question": 30
+  },
+  {
+    "id": "DL-31",
+    "title": "Distribusi pengguna",
+    "title_en": "User distribution",
+    "topic": "Pengguna & Engagement",
+    "topic_en": "Users & Engagement",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa jumlah user berdasarkan role, status, dan company?",
+    "business_question_en": "How many users are there by role, status, and company?",
+    "required_tables": [
+      "users"
+    ],
+    "expected_output": [
+      "dimension",
+      "category",
+      "user_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Tiga distribusi terpisah; company_id NULL diberi label unassigned.",
+    "limitations_en": "Three separate distributions; label NULL company_id as unassigned.",
+    "source_question": 31
+  },
+  {
+    "id": "DL-32",
+    "title": "Proporsi admin",
+    "title_en": "Admin proportion",
+    "topic": "Pengguna & Engagement",
+    "topic_en": "Users & Engagement",
+    "difficulty": "Beginner",
+    "business_question": "Berapa proporsi user admin (`is_admin = true`)?",
+    "business_question_en": "What proportion of users are admins (is_admin = true)?",
+    "required_tables": [
+      "users"
+    ],
+    "expected_output": [
+      "users",
+      "admins",
+      "admin_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Satu baris, semua user sebagai denominator; persen 2 desimal.",
+    "limitations_en": "One row, all users as the denominator; percent to 2 decimals.",
+    "source_question": 32
+  },
+  {
+    "id": "DL-33",
+    "title": "Distribusi user per perusahaan",
+    "title_en": "Distribution of users per company",
+    "topic": "Pengguna & Engagement",
+    "topic_en": "Users & Engagement",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana distribusi user per perusahaan?",
+    "business_question_en": "How are user counts distributed across companies?",
+    "required_tables": [
+      "companies",
+      "users"
+    ],
+    "expected_output": [
+      "user_count",
+      "company_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Histogram jumlah user per perusahaan; sertakan perusahaan tanpa user. User tanpa company tidak dialokasikan.",
+    "limitations_en": "Histogram of user counts per company; include companies with no users. Do not assign users with no company.",
+    "source_question": 33
+  },
+  {
+    "id": "DL-34",
+    "title": "Status pengguna",
+    "title_en": "User statuses",
+    "topic": "Pengguna & Engagement",
+    "topic_en": "Users & Engagement",
+    "difficulty": "Beginner",
+    "business_question": "Berapa jumlah user yang aktif/inaktif/churned?",
+    "business_question_en": "How many users are active, inactive, or churned?",
+    "required_tables": [
+      "users"
+    ],
+    "expected_output": [
+      "status",
+      "user_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Status master user, bukan aktivitas event.",
+    "limitations_en": "User master status, not event activity.",
+    "source_question": 34
+  },
+  {
+    "id": "DL-35",
+    "title": "Recency login",
+    "title_en": "Login recency",
+    "topic": "Pengguna & Engagement",
+    "topic_en": "Users & Engagement",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa recency login berdasarkan `last_login_date`?",
+    "business_question_en": "What is user login recency based on last_login_date?",
+    "required_tables": [
+      "users"
+    ],
+    "expected_output": [
+      "recency_band",
+      "user_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Tanggal acuan MAX(last_login_date) dataset, bukan hari ini. Bucket inklusif 0-30, 31-90, 91+ hari.",
+    "limitations_en": "Anchor at dataset MAX(last_login_date), not today. Inclusive buckets: 0-30, 31-90, 91+ days.",
+    "source_question": 35
+  },
+  {
+    "id": "DL-36",
+    "title": "Perusahaan dengan user terbanyak",
+    "title_en": "Companies with the most users",
+    "topic": "Pengguna & Engagement",
+    "topic_en": "Users & Engagement",
+    "difficulty": "Intermediate",
+    "business_question": "Perusahaan mana yang memiliki jumlah user terbanyak?",
+    "business_question_en": "Which companies have the most users?",
+    "required_tables": [
+      "companies",
+      "users"
+    ],
+    "expected_output": [
+      "company_id",
+      "user_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Top 10; urut jumlah turun dan company_id naik untuk tie.",
+    "limitations_en": "Top 10; count descending and company_id ascending for ties.",
+    "source_question": 36
+  },
+  {
+    "id": "DL-37",
+    "title": "Jumlah user dan MRR",
+    "title_en": "User count and MRR",
+    "topic": "Pengguna & Engagement",
+    "topic_en": "Users & Engagement",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah perusahaan dengan lebih banyak user memiliki MRR lebih tinggi?",
+    "business_question_en": "Do companies with more users have higher MRR?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "company_id",
+      "user_count",
+      "company_mrr"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Seluruh perusahaan, satu baris per perusahaan termasuk nol user. MRR companies. Hasil untuk eksplorasi asosiasi, bukan kausalitas.",
+    "limitations_en": "Every company, one row each including zero users. Company master MRR. Explore association, not causality.",
+    "source_question": 37
+  },
+  {
+    "id": "DL-38",
+    "title": "Aktivitas menurut role",
+    "title_en": "Activity by role",
+    "topic": "Pengguna & Engagement",
+    "topic_en": "Users & Engagement",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah role tertentu lebih aktif berdasarkan event?",
+    "business_question_en": "Are some roles more active based on events?",
+    "required_tables": [
+      "users",
+      "events"
+    ],
+    "expected_output": [
+      "role",
+      "users",
+      "events",
+      "events_per_user"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Semua user, termasuk tanpa event. Agregasi per role; rata-rata 2 desimal.",
+    "limitations_en": "All users including those with no events. Group by role; average to 2 decimals.",
+    "source_question": 38
+  },
+  {
+    "id": "DL-39",
+    "title": "Admin aktif dan engagement",
+    "title_en": "Active admins and engagement",
+    "topic": "Pengguna & Engagement",
+    "topic_en": "Users & Engagement",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah perusahaan yang memiliki admin aktif menunjukkan engagement yang lebih tinggi?",
+    "business_question_en": "Do companies with active admins show higher engagement?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "has_active_admin",
+      "companies",
+      "avg_events"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Admin aktif: is_admin true dan users.status active. Seluruh perusahaan, event melalui events.company_id, 2 desimal.",
+    "limitations_en": "Active admin: is_admin true and user status active. All companies, events attributed through events.company_id, 2 decimals.",
+    "source_question": 39
+  },
+  {
+    "id": "DL-40",
+    "title": "Frekuensi tipe event",
+    "title_en": "Event type frequency",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Beginner",
+    "business_question": "Event type apa yang paling sering terjadi?",
+    "business_question_en": "Which event types occur most often?",
+    "required_tables": [
+      "events"
+    ],
+    "expected_output": [
+      "event_type",
+      "event_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Seluruh event.",
+    "limitations_en": "All events.",
+    "source_question": 40
+  },
+  {
+    "id": "DL-41",
+    "title": "Tren event bulanan",
+    "title_en": "Monthly event trend",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana tren event dari waktu ke waktu?",
+    "business_question_en": "How does event activity change over time?",
+    "required_tables": [
+      "events"
+    ],
+    "expected_output": [
+      "month",
+      "event_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Bulan teramati; month bertipe date.",
+    "limitations_en": "Observed months; month as date.",
+    "source_question": 41
+  },
+  {
+    "id": "DL-42",
+    "title": "Monthly active users",
+    "title_en": "Monthly active users",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Beginner",
+    "business_question": "Berapa active users berdasarkan event dalam periode tertentu?",
+    "business_question_en": "How many users are active based on events in each period?",
+    "required_tables": [
+      "events"
+    ],
+    "expected_output": [
+      "month",
+      "active_users"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Periode satu bulan kalender; aktif = minimal satu event, terlepas dari users.status.",
+    "limitations_en": "Calendar months; active means at least one event regardless of user status.",
+    "source_question": 42
+  },
+  {
+    "id": "DL-43",
+    "title": "Rata-rata event per entitas",
+    "title_en": "Average events per entity",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa rata-rata event per user dan per company?",
+    "business_question_en": "What is the average number of events per user and company?",
+    "required_tables": [
+      "companies",
+      "users",
+      "events"
+    ],
+    "expected_output": [
+      "entity_type",
+      "avg_events"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Dua baris user dan company. Sertakan entitas dengan nol event. Event company NULL tidak dialokasikan. 2 desimal.",
+    "limitations_en": "Two rows: user and company. Include zero-event entities. Do not allocate NULL-company events. 2 decimals.",
+    "source_question": 43
+  },
+  {
+    "id": "DL-44",
+    "title": "Penggunaan fitur teramati",
+    "title_en": "Observed feature usage",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Beginner",
+    "business_question": "Fitur apa yang paling banyak digunakan (`feature_used`)?",
+    "business_question_en": "Which features are used most often (feature_used)?",
+    "required_tables": [
+      "companies",
+      "users",
+      "events"
+    ],
+    "expected_output": [
+      "feature_events",
+      "users",
+      "companies"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Dataset tidak memiliki nama/ID fitur. Hitung total event feature_used dan jangkauan user/company unik; jangan mengarang peringkat fitur.",
+    "limitations_en": "The dataset has no feature name or ID. Count feature_used events and distinct users/companies; a feature ranking cannot be established.",
+    "source_question": 44
+  },
+  {
+    "id": "DL-45",
+    "title": "Engagement perusahaan tertinggi",
+    "title_en": "Most engaged companies",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Intermediate",
+    "business_question": "Perusahaan mana yang memiliki engagement tertinggi?",
+    "business_question_en": "Which companies have the highest engagement?",
+    "required_tables": [
+      "events"
+    ],
+    "expected_output": [
+      "company_id",
+      "events",
+      "active_users",
+      "sessions"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Top 10 company berdasarkan jumlah event; tie company_id naik. Hitung sesi unik, bukan satu sesi per event.",
+    "limitations_en": "Top 10 companies by event count; break ties by company_id ascending. Count distinct sessions.",
+    "source_question": 45
+  },
+  {
+    "id": "DL-46",
+    "title": "Adopsi produk dan status subscription",
+    "title_en": "Product adoption and subscription status",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah penggunaan feature/integration/report berkaitan dengan subscription status?",
+    "business_question_en": "Is feature, integration, or report usage associated with subscription status?",
+    "required_tables": [
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "status",
+      "subscriptions",
+      "with_feature",
+      "with_integration",
+      "with_report"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Unit subscription; pernah memakai fitur pada level company sepanjang data. Satu subscription dihitung sekali per indikator; asosiasi snapshot.",
+    "limitations_en": "Subscription unit; any historical company-level use. Count a subscription once per indicator; snapshot association.",
+    "source_question": 46
+  },
+  {
+    "id": "DL-47",
+    "title": "Pengguna fitur dan MRR",
+    "title_en": "Feature adoption and MRR",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah perusahaan yang aktif menggunakan fitur memiliki MRR lebih tinggi?",
+    "business_question_en": "Do companies that use features have higher MRR?",
+    "required_tables": [
+      "companies",
+      "events"
+    ],
+    "expected_output": [
+      "uses_feature",
+      "companies",
+      "avg_mrr"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Pernah minimal satu feature_used; seluruh companies termasuk non-adopter; MRR companies, 2 desimal.",
+    "limitations_en": "At least one feature_used event; all companies including non-adopters; company MRR, 2 decimals.",
+    "source_question": 47
+  },
+  {
+    "id": "DL-48",
+    "title": "Jangkauan integrasi",
+    "title_en": "Integration adoption",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa proporsi user/company yang pernah melakukan `integration_connected`?",
+    "business_question_en": "What proportion of users and companies have ever connected an integration?",
+    "required_tables": [
+      "companies",
+      "users",
+      "events"
+    ],
+    "expected_output": [
+      "entity_type",
+      "adopters",
+      "total",
+      "adoption_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Dua baris user/company; denominator seluruh master masing-masing. COUNT DISTINCT mengabaikan NULL; 2 desimal.",
+    "limitations_en": "Two rows user/company; denominator is the respective full master table. COUNT DISTINCT excludes NULL; 2 decimals.",
+    "source_question": 48
+  },
+  {
+    "id": "DL-49",
+    "title": "Support ticket menurut industri",
+    "title_en": "Support tickets by industry",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah `support_ticket` lebih sering terjadi pada segmen tertentu?",
+    "business_question_en": "Are support tickets more common in some segments?",
+    "required_tables": [
+      "companies",
+      "events"
+    ],
+    "expected_output": [
+      "industry",
+      "support_tickets",
+      "companies",
+      "tickets_per_company"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Segmen industry, termasuk perusahaan tanpa tiket. Gunakan rata-rata per company untuk menormalkan ukuran; 2 desimal.",
+    "limitations_en": "Segment by industry, including companies without tickets. Normalize by companies; 2 decimals.",
+    "source_question": 49
+  },
+  {
+    "id": "DL-50",
+    "title": "Aktivitas menjelang churn",
+    "title_en": "Activity before churn",
+    "topic": "Penggunaan Produk & Event",
+    "topic_en": "Product Usage & Events",
+    "difficulty": "Advanced",
+    "business_question": "Apakah pola event dapat menjadi early signal untuk churn?",
+    "business_question_en": "Can event patterns provide an early signal of churn?",
+    "required_tables": [
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "sub_id",
+      "company_id",
+      "logins",
+      "feature_events",
+      "support_tickets"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Churned dengan end_date; jendela [end_date−30, end_date). Sertakan nol event. Ini indikator eksploratif tanpa kelompok kontrol, bukan model prediksi.",
+    "limitations_en": "Churned with end_date; window [end_date−30, end_date). Include zero events. Exploratory indicators without a control group, not a predictive model.",
+    "source_question": 50
+  },
+  {
+    "id": "DL-51",
+    "title": "Engagement rendah dan churn",
+    "title_en": "Low engagement and churn",
+    "topic": "Retensi, Churn & Customer Health",
+    "topic_en": "Retention, Churn & Customer Health",
+    "difficulty": "Advanced",
+    "business_question": "Apakah perusahaan yang engagement-nya rendah lebih banyak churn?",
+    "business_question_en": "Do low-engagement companies churn more often?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "engagement_band",
+      "companies",
+      "with_churn",
+      "churn_company_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Perusahaan dengan subscription; low jika <20 event sepanjang data. Churn jika punya minimal satu subscription churned, 2 desimal. Asosiasi, waktu event bisa setelah churn.",
+    "limitations_en": "Companies with subscriptions; low means <20 historical events. Churn means at least one churned subscription, 2 decimals. Association only; events may occur after churn.",
+    "source_question": 51
+  },
+  {
+    "id": "DL-52",
+    "title": "Penurunan aktivitas sebelum churn",
+    "title_en": "Activity decline before churn",
+    "topic": "Retensi, Churn & Customer Health",
+    "topic_en": "Retention, Churn & Customer Health",
+    "difficulty": "Advanced",
+    "business_question": "Apakah penurunan aktivitas event terjadi sebelum churn?",
+    "business_question_en": "Does event activity decline before churn?",
+    "required_tables": [
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "sub_id",
+      "previous_30d",
+      "last_30d",
+      "event_change"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Bandingkan [end−60,end−30) dengan [end−30,end). Semua subscription churned dengan end_date, termasuk nol event; event_change = last−previous.",
+    "limitations_en": "Compare [end−60,end−30) with [end−30,end). All churned subscriptions with end_date, including zero events; event_change = last−previous.",
+    "source_question": 52
+  },
+  {
+    "id": "DL-53",
+    "title": "MRR tinggi, engagement rendah",
+    "title_en": "High MRR, low engagement",
+    "topic": "Retensi, Churn & Customer Health",
+    "topic_en": "Retention, Churn & Customer Health",
+    "difficulty": "Advanced",
+    "business_question": "Segmen mana yang memiliki kombinasi MRR tinggi dan risiko churn tinggi?",
+    "business_question_en": "Which segments combine high MRR and high churn risk?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "industry",
+      "companies",
+      "active_mrr"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Proxy risiko: <20 event sepanjang data dan MRR subscription aktif >=1.500.000 per company. Agregasi industri; bukan prediksi churn.",
+    "limitations_en": "Risk proxy: <20 historical events and active subscription MRR >=1,500,000 per company. Aggregate by industry; not a churn prediction.",
+    "source_question": 53
+  },
+  {
+    "id": "DL-54",
+    "title": "High-value customers",
+    "title_en": "High-value customers",
+    "topic": "Retensi, Churn & Customer Health",
+    "topic_en": "Retention, Churn & Customer Health",
+    "difficulty": "Advanced",
+    "business_question": "Siapa/segmen mana yang merupakan high-value customers berdasarkan MRR dan engagement?",
+    "business_question_en": "Which customers are high-value based on MRR and engagement?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "company_id",
+      "active_mrr",
+      "event_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "High-value didefinisikan MRR subscription aktif >=1.500.000 dan >=30 event sepanjang data.",
+    "limitations_en": "Define high-value as active subscription MRR >=1,500,000 and >=30 historical events.",
+    "source_question": 54
+  },
+  {
+    "id": "DL-55",
+    "title": "Jumlah user dan retensi",
+    "title_en": "User count and retention",
+    "topic": "Retensi, Churn & Customer Health",
+    "topic_en": "Retention, Churn & Customer Health",
+    "difficulty": "Advanced",
+    "business_question": "Apakah customer dengan banyak user memiliki retention lebih baik?",
+    "business_question_en": "Do customers with more users have better retention?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "user_band",
+      "companies",
+      "with_active",
+      "active_company_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Hanya company dengan subscription; bucket 0-4/5+. Proxy retention = punya minimal satu active subscription. Bukan cohort retention; 2 desimal.",
+    "limitations_en": "Only companies with subscriptions; buckets 0-4/5+. Retention proxy = at least one active subscription. Not cohort retention; 2 decimals.",
+    "source_question": 55
+  },
+  {
+    "id": "DL-56",
+    "title": "Karakteristik churned versus active",
+    "title_en": "Churned versus active characteristics",
+    "topic": "Retensi, Churn & Customer Health",
+    "topic_en": "Retention, Churn & Customer Health",
+    "difficulty": "Advanced",
+    "business_question": "Apa karakteristik umum perusahaan yang churn dibandingkan yang tetap active?",
+    "business_question_en": "How do churned companies differ from companies that remain active?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "status",
+      "subscriptions",
+      "avg_subscription_mrr",
+      "avg_company_users",
+      "avg_company_events"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Unit subscription; rata-rata karakteristik company ditimbang oleh subscription. Hanya active/churned, 2 desimal; satu company dapat masuk keduanya.",
+    "limitations_en": "Subscription unit; company features are weighted by subscriptions. Only active/churned, 2 decimals; one company can appear in both.",
+    "source_question": 56
+  },
+  {
+    "id": "DL-57",
+    "title": "Tiga indikator terkait churn",
+    "title_en": "Three indicators associated with churn",
+    "topic": "Retensi, Churn & Customer Health",
+    "topic_en": "Retention, Churn & Customer Health",
+    "difficulty": "Advanced",
+    "business_question": "Apa tiga faktor/indikator paling kuat yang terlihat berkaitan dengan churn berdasarkan data yang tersedia?",
+    "business_question_en": "Which three observed indicators have the strongest association with churn?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "indicator",
+      "exposed_companies",
+      "other_companies",
+      "exposed_churn_pct",
+      "other_churn_pct",
+      "gap_pp"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Bandingkan tiga kandidat: low_engagement (<20 event), no_active_admin, few_users (<5). Company dengan subscription; churn = ada churned. Gap exposed minus other, 2 desimal. Nilai absolut gap untuk menilai kekuatan di antara tiga kandidat ini saja; bukan bukti kausal.",
+    "limitations_en": "Compare three candidates: low_engagement (<20 events), no_active_admin, few_users (<5). Companies with subscriptions; churn = any churned subscription. Gap = exposed minus other, 2 decimals. Absolute gap indicates strength among these three candidates only; not causal evidence.",
+    "source_question": 57
+  },
+  {
+    "id": "DL-58",
+    "title": "Audit keunikan primary key",
+    "title_en": "Primary key uniqueness",
+    "topic": "Kualitas Data & Audit",
+    "topic_en": "Data Quality & Audit",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah seluruh primary key unik?",
+    "business_question_en": "Are all primary keys unique?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "payments",
+      "events"
+    ],
+    "expected_output": [
+      "table_name",
+      "row_count",
+      "unique_keys",
+      "duplicate_or_null_keys"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Satu baris per tabel. duplicate_or_null_keys = jumlah baris−COUNT DISTINCT key.",
+    "limitations_en": "One row per table. duplicate_or_null_keys = row count−COUNT DISTINCT key.",
+    "source_question": 58
+  },
+  {
+    "id": "DL-59",
+    "title": "Audit foreign key",
+    "title_en": "Foreign key audit",
+    "topic": "Kualitas Data & Audit",
+    "topic_en": "Data Quality & Audit",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa banyak foreign key yang tidak match antar tabel?",
+    "business_question_en": "How many foreign keys fail to match across tables?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "payments",
+      "events"
+    ],
+    "expected_output": [
+      "relationship",
+      "unmatched"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Enam relasi; label relationship nama tabel.kolom sumber. NULL dikecualikan, diaudit pada soal berikut.",
+    "limitations_en": "Six relationships; label relationship as source table.column. Exclude NULLs, audited separately below.",
+    "source_question": 59
+  },
+  {
+    "id": "DL-60",
+    "title": "Audit NULL penting",
+    "title_en": "Important NULL audit",
+    "topic": "Kualitas Data & Audit",
+    "topic_en": "Data Quality & Audit",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah ada NULL pada kolom penting?",
+    "business_question_en": "Are important columns missing values?",
+    "required_tables": [
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "field",
+      "null_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Empat field yang disebutkan; NULL belum tentu kesalahan (misalnya end_date aktif).",
+    "limitations_en": "The four specified fields; NULL is not necessarily an error (for example an active end_date).",
+    "source_question": 60
+  },
+  {
+    "id": "DL-61",
+    "title": "Audit nilai dan status",
+    "title_en": "Amount and status audit",
+    "topic": "Kualitas Data & Audit",
+    "topic_en": "Data Quality & Audit",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah nilai `mrr_idr`, payment amount, dan status konsisten dengan definisinya?",
+    "business_question_en": "Are MRR, payment amounts, and statuses consistent with their definitions?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "payments"
+    ],
+    "expected_output": [
+      "field",
+      "invalid_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Enam baris audit: MRR company/subscription ∈ {0,500000,1500000,5000000}; payment ∈ {500000,1500000,5000000}; tiga domain status sesuai skema. NULL invalid.",
+    "limitations_en": "Six audit rows: company/subscription MRR in {0,500000,1500000,5000000}; payment in {500000,1500000,5000000}; three status domains from the schema. NULL is invalid.",
+    "source_question": 61
+  },
+  {
+    "id": "DL-62",
+    "title": "Konsistensi company payment",
+    "title_en": "Payment company consistency",
+    "topic": "Kualitas Data & Audit",
+    "topic_en": "Data Quality & Audit",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah terdapat payment untuk subscription/company yang tidak sesuai?",
+    "business_question_en": "Are payments assigned to the wrong subscription company?",
+    "required_tables": [
+      "subscriptions",
+      "payments"
+    ],
+    "expected_output": [
+      "payment_id",
+      "payment_company_id",
+      "subscription_company_id"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Hanya sub_id yang cocok; bandingkan kedua company_id. Satu baris per mismatch.",
+    "limitations_en": "Matched sub_id only; compare both company IDs. One row per mismatch.",
+    "source_question": 62
+  },
+  {
+    "id": "DL-63",
+    "title": "Audit kronologi subscription",
+    "title_en": "Subscription chronology audit",
+    "topic": "Kualitas Data & Audit",
+    "topic_en": "Data Quality & Audit",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah tanggal start/end/trial masuk akal?",
+    "business_question_en": "Are start, end, and trial dates plausible?",
+    "required_tables": [
+      "subscriptions"
+    ],
+    "expected_output": [
+      "issue",
+      "row_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Empat indikator dengan label persis: end_before_start, trial_end_before_start, subscription_before_trial_end, churned_without_end. Yang ketiga adalah flag investigasi, bukan otomatis salah.",
+    "limitations_en": "Four indicators labeled exactly: end_before_start, trial_end_before_start, subscription_before_trial_end, churned_without_end. The third is an investigation flag, not automatically an error.",
+    "source_question": 63
+  },
+  {
+    "id": "DL-64",
+    "title": "Risiko double counting",
+    "title_en": "Double-counting risk",
+    "topic": "Kualitas Data & Audit",
+    "topic_en": "Data Quality & Audit",
+    "difficulty": "Advanced",
+    "business_question": "Apakah ada potensi double counting saat menggabungkan subscriptions, payments, users, dan events?",
+    "business_question_en": "Can joining subscriptions, payments, users, and events cause double counting?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "payments",
+      "events"
+    ],
+    "expected_output": [
+      "company_id",
+      "naive_rows",
+      "correct_mrr",
+      "naive_mrr"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Seluruh company. Empat LEFT JOIN independen melalui company_id. naive_rows adalah perkalian max(count,1); naive_mrr = MRR company × naive_rows. Boleh pre-agregasi agar efisien.",
+    "limitations_en": "All companies. Four independent LEFT JOINs through company_id. naive_rows = product of max(count,1); naive_mrr = company MRR × naive_rows. Pre-aggregation is encouraged for efficiency.",
+    "source_question": 64
+  },
+  {
+    "id": "DL-65",
+    "title": "Daftar isu sebelum dashboard produksi",
+    "title_en": "Pre-production data quality issues",
+    "topic": "Kualitas Data & Audit",
+    "topic_en": "Data Quality & Audit",
+    "difficulty": "Advanced",
+    "business_question": "Apa saja data-quality issue yang harus diselesaikan sebelum dashboard produksi?",
+    "business_question_en": "Which data-quality issues should be addressed before a production dashboard?",
+    "required_tables": [
+      "users",
+      "subscriptions",
+      "payments",
+      "events"
+    ],
+    "expected_output": [
+      "issue",
+      "affected_rows"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Kembalikan keenam indikator termasuk nol: users_missing_company, events_missing_company, payment_company_mismatch, event_user_company_mismatch (kedua company non-NULL), end_before_start, churned_without_end. Tulis interpretasi dan prioritas di catatan.",
+    "limitations_en": "Return all six indicators, including zeros: users_missing_company, events_missing_company, payment_company_mismatch, event_user_company_mismatch (both companies non-NULL), end_before_start, churned_without_end. Record interpretation and priorities in notes.",
+    "source_question": 65
+  },
+  {
+    "id": "DL-66",
+    "title": "Revenue kumulatif bulanan",
+    "title_en": "Cumulative monthly revenue",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Advanced",
+    "business_question": "Berapa revenue terkumpul secara kumulatif setiap bulan?",
+    "business_question_en": "What is cumulative collected revenue by month?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "month",
+      "revenue",
+      "cumulative_revenue"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Hanya success, bulan yang memiliki success; kumulatif dari bulan pertama dataset.",
+    "limitations_en": "Success only, months with successful payments; cumulative from the first data month.",
+    "source_question": null
+  },
+  {
+    "id": "DL-67",
+    "title": "Pertumbuhan revenue bulanan",
+    "title_en": "Month-over-month revenue growth",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Advanced",
+    "business_question": "Bagaimana pertumbuhan revenue dibanding bulan kalender sebelumnya?",
+    "business_question_en": "How does revenue grow compared with the previous calendar month?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "month",
+      "revenue",
+      "previous_revenue",
+      "growth_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Kalender lengkap min–max bulan success, isi nol. LAG bulan sebelumnya; growth NULL bila tidak ada bulan sebelumnya atau revenue sebelumnya nol. 2 desimal.",
+    "limitations_en": "Complete calendar from min to max success month, fill zeros. LAG previous month; NULL growth for missing/zero previous revenue. 2 decimals.",
+    "source_question": null
+  },
+  {
+    "id": "DL-68",
+    "title": "Revenue berjalan tiga bulan",
+    "title_en": "Three-month rolling revenue",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Advanced",
+    "business_question": "Berapa revenue dalam jendela tiga bulan kalender berjalan?",
+    "business_question_en": "What is revenue over a rolling three-calendar-month window?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "month",
+      "revenue",
+      "rolling_3m_revenue"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Kalender lengkap bulan success min–max, isi nol; jumlah bulan sekarang dan dua sebelumnya. Awal periode memakai bulan tersedia.",
+    "limitations_en": "Complete min–max success-month calendar, fill zeros; sum current and two prior months. Early windows use available months.",
+    "source_question": null
+  },
+  {
+    "id": "DL-69",
+    "title": "Konsentrasi revenue pelanggan",
+    "title_en": "Customer revenue concentration",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Advanced",
+    "business_question": "Berapa persen revenue terkumpul yang berasal dari sepuluh perusahaan pembayar terbesar?",
+    "business_question_en": "What share of collected revenue comes from the ten largest paying companies?",
+    "required_tables": [
+      "payments"
+    ],
+    "expected_output": [
+      "top10_revenue",
+      "total_revenue",
+      "top10_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Satu baris. Company dari payments; top 10 dengan tie company_id naik. Persen 2 desimal.",
+    "limitations_en": "One row. Company recorded on payments; top 10 with company_id ascending for ties. Percent to 2 decimals.",
+    "source_question": null
+  },
+  {
+    "id": "DL-70",
+    "title": "Waktu menuju payment pertama",
+    "title_en": "Time to first successful payment",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa hari dari signup sampai successful payment pertama perusahaan?",
+    "business_question_en": "How many days after signup is the first successful payment recorded?",
+    "required_tables": [
+      "companies",
+      "payments"
+    ],
+    "expected_output": [
+      "company_id",
+      "signup_date",
+      "first_payment_date",
+      "days_to_first_payment"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Seluruh companies; tanpa success hasil tanggal/durasi NULL. Atribusi payments.company_id; pertahankan durasi negatif sebagai sinyal audit.",
+    "limitations_en": "All companies; no successful payment means NULL date/duration. Attribute using payments.company_id; retain negative days as an audit signal.",
+    "source_question": null
+  },
+  {
+    "id": "DL-71",
+    "title": "Retensi aktivitas kohort",
+    "title_en": "Activity cohort retention",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Advanced",
+    "business_question": "Berapa retensi aktivitas perusahaan pada bulan kalender setelah kohort signup?",
+    "business_question_en": "What fraction of company signup cohorts have events in the following calendar month?",
+    "required_tables": [
+      "companies",
+      "events"
+    ],
+    "expected_output": [
+      "cohort",
+      "companies",
+      "retained_companies",
+      "retention_pct"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Kohort bulan signup; hanya kohort yang seluruh bulan berikutnya tercakup hingga MAX(event_date). Retained = minimal satu event bulan kalender berikutnya; 2 desimal. Proxy aktivitas, bukan retensi kontrak.",
+    "limitations_en": "Signup-month cohorts; include only cohorts whose full next month is covered through MAX(event_date). Retained = any event in the next calendar month; 2 decimals. Activity proxy, not contractual retention.",
+    "source_question": null
+  },
+  {
+    "id": "DL-72",
+    "title": "Jarak antar-event pengguna",
+    "title_en": "Time between user events",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Advanced",
+    "business_question": "Berapa rata-rata dan maksimum jeda waktu antar-event berurutan setiap user?",
+    "business_question_en": "What are average and maximum gaps between consecutive user events?",
+    "required_tables": [
+      "events"
+    ],
+    "expected_output": [
+      "user_id",
+      "gaps",
+      "avg_hours",
+      "max_hours"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "User dengan minimal dua event. Urutan timestamp dan event_id sebagai tie; gap jam 2 desimal. Jangan menyamakan gap dengan lama sesi.",
+    "limitations_en": "Users with at least two events. Order by timestamp then event_id; gaps in hours, 2 decimals. Gaps are not session durations.",
+    "source_question": null
+  },
+  {
+    "id": "DL-73",
+    "title": "Jam dan hari aktivitas",
+    "title_en": "Activity by hour and weekday",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Intermediate",
+    "business_question": "Kombinasi hari dan jam mana yang memiliki event terbanyak?",
+    "business_question_en": "Which weekdays and hours have the most events?",
+    "required_tables": [
+      "events"
+    ],
+    "expected_output": [
+      "iso_weekday",
+      "hour",
+      "events"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Kombinasi teramati; ISO weekday Senin=1 hingga Minggu=7; jam 0–23 sesuai waktu sumber, tanpa asumsi zona waktu.",
+    "limitations_en": "Observed combinations; ISO weekday Monday=1 through Sunday=7; hour 0–23 as recorded, without assuming a time zone.",
+    "source_question": null
+  },
+  {
+    "id": "DL-74",
+    "title": "Ranking engagement dalam industri",
+    "title_en": "Engagement ranking within industry",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Advanced",
+    "business_question": "Siapa tiga perusahaan dengan event terbanyak pada setiap industri?",
+    "business_question_en": "Which three companies in each industry have the most events?",
+    "required_tables": [
+      "companies",
+      "users",
+      "subscriptions",
+      "events"
+    ],
+    "expected_output": [
+      "industry",
+      "company_id",
+      "events",
+      "rank"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "ROW_NUMBER per industri; event turun lalu company_id naik untuk tie. Sertakan company nol event bila masuk tiga besar.",
+    "limitations_en": "ROW_NUMBER per industry; events descending then company_id ascending for ties. Include zero-event companies if ranked in the top three.",
+    "source_question": null
+  },
+  {
+    "id": "DL-75",
+    "title": "Konsistensi company event dan user",
+    "title_en": "Event and user company consistency",
+    "topic": "Analisis Lanjutan",
+    "topic_en": "Advanced Analysis",
+    "difficulty": "Intermediate",
+    "business_question": "Seberapa konsisten company_id event dengan company_id pengguna terkait?",
+    "business_question_en": "How consistently do event company IDs match the corresponding user company IDs?",
+    "required_tables": [
+      "users",
+      "events"
+    ],
+    "expected_output": [
+      "mapping_status",
+      "event_count"
+    ],
+    "analytical_grain": "Sesuai kelompok dan unit analisis dalam ketentuan di bawah.",
+    "analytical_grain_en": "Use the grouping and unit of analysis specified below.",
+    "limitations": "Prioritas kategori: event_company_missing, user_company_missing, matched, mismatch. Satu event hanya masuk satu kategori; gunakan user_id untuk JOIN.",
+    "limitations_en": "Category precedence: event_company_missing, user_company_missing, matched, mismatch. Assign each event once; join by user_id.",
+    "source_question": null
+  }
+]

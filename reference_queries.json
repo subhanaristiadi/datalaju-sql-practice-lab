@@ -1,0 +1,527 @@
+{
+  "DL-01": {
+    "sql": "SELECT 'industry' AS dimension, industry AS category, COUNT(*) AS company_count FROM companies GROUP BY industry UNION ALL SELECT 'company_size',company_size,COUNT(*) FROM companies GROUP BY company_size UNION ALL SELECT 'city',city,COUNT(*) FROM companies GROUP BY city UNION ALL SELECT 'plan_type',plan_type,COUNT(*) FROM companies GROUP BY plan_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-02": {
+    "sql": "SELECT acquisition_source, COUNT(*) AS company_count FROM companies GROUP BY acquisition_source;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-03": {
+    "sql": "SELECT acquisition_source, SUM(mrr_idr) AS total_mrr, ROUND(AVG(mrr_idr),2) AS avg_mrr FROM companies GROUP BY acquisition_source;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-04": {
+    "sql": "SELECT industry, SUM(mrr_idr) AS total_mrr, ROUND(100.0*SUM(mrr_idr)/NULLIF((SELECT SUM(mrr_idr) FROM companies),0),2) AS mrr_pct FROM companies GROUP BY industry;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-05": {
+    "sql": "SELECT company_size, plan_type, COUNT(*) AS company_count FROM companies GROUP BY company_size,plan_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-06": {
+    "sql": "SELECT DATE_TRUNC('month',signup_date)::date AS month, COUNT(*) AS company_count FROM companies GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-07": {
+    "sql": "SELECT city, COUNT(*) AS company_count, SUM(mrr_idr) AS total_mrr FROM companies GROUP BY city;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-08": {
+    "sql": "SELECT 'industry' AS dimension, industry AS segment, acquisition_source, COUNT(*) AS company_count FROM companies GROUP BY industry,acquisition_source UNION ALL SELECT 'company_size',company_size,acquisition_source,COUNT(*) FROM companies GROUP BY company_size,acquisition_source;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-09": {
+    "sql": "SELECT status, COUNT(*) AS subscription_count FROM subscriptions GROUP BY status;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-10": {
+    "sql": "SELECT plan_type, SUM(mrr_idr) AS active_mrr, ROUND(100.0*SUM(mrr_idr)/NULLIF((SELECT SUM(mrr_idr) FROM subscriptions WHERE status='active'),0),2) AS mrr_pct FROM subscriptions WHERE status='active' GROUP BY plan_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-11": {
+    "sql": "SELECT plan_type, SUM(mrr_idr) AS total_mrr, DENSE_RANK() OVER (ORDER BY SUM(mrr_idr) DESC) AS mrr_rank FROM subscriptions GROUP BY plan_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-12": {
+    "sql": "SELECT plan_type, COUNT(*) AS subscription_count, ROUND(AVG(mrr_idr),2) AS avg_mrr FROM subscriptions GROUP BY plan_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-13": {
+    "sql": "WITH x AS (SELECT DATE_TRUNC('month',start_date)::date AS month,1 AS started,0 AS churned FROM subscriptions UNION ALL SELECT DATE_TRUNC('month',end_date)::date,0,1 FROM subscriptions WHERE status='churned' AND end_date IS NOT NULL) SELECT month,SUM(started) AS new_subscriptions,SUM(churned) AS churned_subscriptions FROM x GROUP BY month;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-14": {
+    "sql": "SELECT plan_type,COUNT(*) AS subscriptions,COUNT(*) FILTER(WHERE status='churned') AS churned,ROUND(100.0*COUNT(*) FILTER(WHERE status='churned')/COUNT(*),2) AS churn_pct FROM subscriptions GROUP BY plan_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-15": {
+    "sql": "SELECT COALESCE(churn_reason,'unknown') AS churn_reason, COUNT(*) AS subscription_count FROM subscriptions WHERE status='churned' GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-16": {
+    "sql": "WITH x AS (SELECT s.plan_type,c.industry,c.company_size,COALESCE(s.churn_reason,'unknown') AS reason FROM subscriptions s JOIN companies c USING(company_id) WHERE s.status='churned') SELECT 'plan_type' AS dimension,plan_type AS segment,reason AS churn_reason,COUNT(*) AS subscription_count FROM x GROUP BY plan_type,reason UNION ALL SELECT 'industry',industry,reason,COUNT(*) FROM x GROUP BY industry,reason UNION ALL SELECT 'company_size',company_size,reason,COUNT(*) FROM x GROUP BY company_size,reason;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-17": {
+    "sql": "SELECT mrr_idr,COUNT(*) AS subscriptions,COUNT(*) FILTER(WHERE status='churned') AS churned,ROUND(100.0*COUNT(*) FILTER(WHERE status='churned')/COUNT(*),2) AS churn_pct FROM subscriptions GROUP BY mrr_idr;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-18": {
+    "sql": "SELECT plan_type,COUNT(*) AS subscriptions,ROUND(AVG(end_date-start_date),2) AS avg_days FROM subscriptions WHERE status='churned' AND start_date IS NOT NULL AND end_date IS NOT NULL GROUP BY plan_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-19": {
+    "sql": "SELECT status,COUNT(*) AS subscriptions,ROUND(100.0*COUNT(*)/(SELECT COUNT(*) FROM subscriptions WHERE trial_start IS NOT NULL AND trial_end IS NOT NULL AND trial_end>=trial_start AND start_date>=trial_end),2) AS trial_pct FROM subscriptions WHERE trial_start IS NOT NULL AND trial_end IS NOT NULL AND trial_end>=trial_start AND start_date>=trial_end GROUP BY status;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-20": {
+    "sql": "SELECT c.industry,c.company_size,COUNT(*) AS subscriptions,COUNT(*) FILTER(WHERE s.status='churned') AS churned,ROUND(100.0*COUNT(*) FILTER(WHERE s.status='churned')/COUNT(*),2) AS churn_pct FROM subscriptions s JOIN companies c USING(company_id) GROUP BY c.industry,c.company_size HAVING COUNT(*)>=3;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-21": {
+    "sql": "SELECT status,COUNT(*) AS payment_count,SUM(amount_idr) AS total_amount FROM payments GROUP BY status;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-22": {
+    "sql": "SELECT DATE_TRUNC('month',payment_date)::date AS month,COUNT(*) AS payment_count,SUM(amount_idr) AS revenue FROM payments WHERE status='success' GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-23": {
+    "sql": "SELECT payment_method,COUNT(*) AS attempts,COUNT(*) FILTER(WHERE status='success') AS successes,ROUND(100.0*COUNT(*) FILTER(WHERE status='success')/COUNT(*),2) AS success_pct FROM payments GROUP BY payment_method UNION ALL SELECT 'all',COUNT(*),COUNT(*) FILTER(WHERE status='success'),ROUND(100.0*COUNT(*) FILTER(WHERE status='success')/COUNT(*),2) FROM payments;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-24": {
+    "sql": "SELECT payment_method,COUNT(*) AS attempts FROM payments GROUP BY payment_method;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-25": {
+    "sql": "SELECT payment_method,COUNT(*) AS attempts,COUNT(*) FILTER(WHERE status='failed') AS failed,ROUND(100.0*COUNT(*) FILTER(WHERE status='failed')/COUNT(*),2) AS failure_pct FROM payments GROUP BY payment_method;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-26": {
+    "sql": "SELECT s.plan_type,COUNT(*) AS payment_count,ROUND(AVG(p.amount_idr),2) AS avg_amount FROM payments p JOIN subscriptions s USING(sub_id) WHERE p.status='success' GROUP BY s.plan_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-27": {
+    "sql": "SELECT company_id,COUNT(*) AS payment_count,SUM(amount_idr) AS revenue FROM payments WHERE status='success' GROUP BY company_id ORDER BY revenue DESC,company_id LIMIT 10;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-28": {
+    "sql": "SELECT 'subscription' AS entity_type,s.sub_id AS entity_id,s.mrr_idr FROM subscriptions s WHERE s.mrr_idr>0 AND NOT EXISTS(SELECT 1 FROM payments p WHERE p.sub_id=s.sub_id AND p.status='success') UNION ALL SELECT 'company',c.company_id,c.mrr_idr FROM companies c WHERE c.mrr_idr>0 AND NOT EXISTS(SELECT 1 FROM payments p WHERE p.company_id=c.company_id AND p.status='success');",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-29": {
+    "sql": "SELECT p.payment_id,p.sub_id,p.company_id,s.company_id AS subscription_company_id,CASE WHEN s.sub_id IS NULL THEN 'missing_subscription' WHEN c.company_id IS NULL THEN 'missing_company' ELSE 'company_mismatch' END AS issue FROM payments p LEFT JOIN subscriptions s USING(sub_id) LEFT JOIN companies c ON c.company_id=p.company_id WHERE s.sub_id IS NULL OR c.company_id IS NULL OR p.company_id IS DISTINCT FROM s.company_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-30": {
+    "sql": "SELECT s.status AS subscription_status,COUNT(*) AS attempts,COUNT(*) FILTER(WHERE p.status='success') AS successes,ROUND(100.0*COUNT(*) FILTER(WHERE p.status='success')/COUNT(*),2) AS success_pct FROM payments p JOIN subscriptions s USING(sub_id) GROUP BY s.status;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-31": {
+    "sql": "SELECT 'role' AS dimension,role AS category,COUNT(*) AS user_count FROM users GROUP BY role UNION ALL SELECT 'status',status,COUNT(*) FROM users GROUP BY status UNION ALL SELECT 'company_id',COALESCE(company_id,'unassigned'),COUNT(*) FROM users GROUP BY company_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-32": {
+    "sql": "SELECT COUNT(*) AS users,COUNT(*) FILTER(WHERE is_admin) AS admins,ROUND(100.0*COUNT(*) FILTER(WHERE is_admin)/COUNT(*),2) AS admin_pct FROM users;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-33": {
+    "sql": "WITH x AS (SELECT c.company_id,COUNT(u.user_id) AS user_count FROM companies c LEFT JOIN users u USING(company_id) GROUP BY c.company_id) SELECT user_count,COUNT(*) AS company_count FROM x GROUP BY user_count;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-34": {
+    "sql": "SELECT status,COUNT(*) AS user_count FROM users GROUP BY status;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-35": {
+    "sql": "WITH x AS (SELECT (SELECT MAX(last_login_date) FROM users)-last_login_date AS days FROM users) SELECT CASE WHEN days<=30 THEN '0-30' WHEN days<=90 THEN '31-90' ELSE '91+' END AS recency_band,COUNT(*) AS user_count FROM x GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-36": {
+    "sql": "SELECT c.company_id,COUNT(u.user_id) AS user_count FROM companies c LEFT JOIN users u USING(company_id) GROUP BY c.company_id ORDER BY user_count DESC,c.company_id LIMIT 10;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-37": {
+    "sql": "WITH u AS (SELECT company_id, COUNT(*) AS users, COUNT(*) FILTER (WHERE is_admin AND status='active') AS admins FROM users GROUP BY company_id),\ne AS (SELECT company_id, COUNT(*) AS events FROM events GROUP BY company_id),\ns AS (SELECT company_id, COUNT(*) AS subscriptions, COUNT(*) FILTER (WHERE status='churned') AS churned, COUNT(*) FILTER (WHERE status='active') AS active, COALESCE(SUM(mrr_idr) FILTER (WHERE status='active'),0) AS active_mrr FROM subscriptions GROUP BY company_id),\nb AS (SELECT c.*, COALESCE(u.users,0) AS users, COALESCE(u.admins,0) AS admins, COALESCE(e.events,0) AS events, COALESCE(s.subscriptions,0) AS subscriptions, COALESCE(s.churned,0) AS churned, COALESCE(s.active,0) AS active, COALESCE(s.active_mrr,0) AS active_mrr FROM companies c LEFT JOIN u USING(company_id) LEFT JOIN e USING(company_id) LEFT JOIN s USING(company_id))\nSELECT company_id,users AS user_count,mrr_idr AS company_mrr FROM b;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-38": {
+    "sql": "SELECT u.role,COUNT(DISTINCT u.user_id) AS users,COUNT(e.event_id) AS events,ROUND(COUNT(e.event_id)::numeric/COUNT(DISTINCT u.user_id),2) AS events_per_user FROM users u LEFT JOIN events e USING(user_id) GROUP BY u.role;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-39": {
+    "sql": "WITH u AS (SELECT company_id, COUNT(*) AS users, COUNT(*) FILTER (WHERE is_admin AND status='active') AS admins FROM users GROUP BY company_id),\ne AS (SELECT company_id, COUNT(*) AS events FROM events GROUP BY company_id),\ns AS (SELECT company_id, COUNT(*) AS subscriptions, COUNT(*) FILTER (WHERE status='churned') AS churned, COUNT(*) FILTER (WHERE status='active') AS active, COALESCE(SUM(mrr_idr) FILTER (WHERE status='active'),0) AS active_mrr FROM subscriptions GROUP BY company_id),\nb AS (SELECT c.*, COALESCE(u.users,0) AS users, COALESCE(u.admins,0) AS admins, COALESCE(e.events,0) AS events, COALESCE(s.subscriptions,0) AS subscriptions, COALESCE(s.churned,0) AS churned, COALESCE(s.active,0) AS active, COALESCE(s.active_mrr,0) AS active_mrr FROM companies c LEFT JOIN u USING(company_id) LEFT JOIN e USING(company_id) LEFT JOIN s USING(company_id))\nSELECT admins>0 AS has_active_admin,COUNT(*) AS companies,ROUND(AVG(events),2) AS avg_events FROM b GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-40": {
+    "sql": "SELECT event_type,COUNT(*) AS event_count FROM events GROUP BY event_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-41": {
+    "sql": "SELECT DATE_TRUNC('month',event_date)::date AS month,COUNT(*) AS event_count FROM events GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-42": {
+    "sql": "SELECT DATE_TRUNC('month',event_date)::date AS month,COUNT(DISTINCT user_id) AS active_users FROM events GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-43": {
+    "sql": "WITH u AS (SELECT u.user_id,COUNT(e.event_id) AS n FROM users u LEFT JOIN events e USING(user_id) GROUP BY u.user_id), c AS (SELECT c.company_id,COUNT(e.event_id) AS n FROM companies c LEFT JOIN events e USING(company_id) GROUP BY c.company_id) SELECT 'user' AS entity_type,ROUND(AVG(n),2) AS avg_events FROM u UNION ALL SELECT 'company',ROUND(AVG(n),2) FROM c;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-44": {
+    "sql": "SELECT COUNT(*) AS feature_events,COUNT(DISTINCT user_id) AS users,COUNT(DISTINCT company_id) AS companies FROM events WHERE event_type='feature_used';",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-45": {
+    "sql": "SELECT company_id,COUNT(*) AS events,COUNT(DISTINCT user_id) AS active_users,COUNT(DISTINCT session_id) AS sessions FROM events WHERE company_id IS NOT NULL GROUP BY company_id ORDER BY events DESC,company_id LIMIT 10;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-46": {
+    "sql": "WITH e AS (SELECT company_id,BOOL_OR(event_type='feature_used') AS feature,BOOL_OR(event_type='integration_connected') AS integration,BOOL_OR(event_type='report_exported') AS report FROM events GROUP BY company_id) SELECT s.status,COUNT(*) AS subscriptions,COUNT(*) FILTER(WHERE e.feature) AS with_feature,COUNT(*) FILTER(WHERE e.integration) AS with_integration,COUNT(*) FILTER(WHERE e.report) AS with_report FROM subscriptions s LEFT JOIN e USING(company_id) GROUP BY s.status;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-47": {
+    "sql": "WITH x AS (SELECT c.*,EXISTS(SELECT 1 FROM events e WHERE e.company_id=c.company_id AND e.event_type='feature_used') AS uses_feature FROM companies c) SELECT uses_feature,COUNT(*) AS companies,ROUND(AVG(mrr_idr),2) AS avg_mrr FROM x GROUP BY uses_feature;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-48": {
+    "sql": "SELECT 'user' AS entity_type,COUNT(DISTINCT user_id) AS adopters,(SELECT COUNT(*) FROM users) AS total,ROUND(100.0*COUNT(DISTINCT user_id)/(SELECT COUNT(*) FROM users),2) AS adoption_pct FROM events WHERE event_type='integration_connected' UNION ALL SELECT 'company',COUNT(DISTINCT company_id),(SELECT COUNT(*) FROM companies),ROUND(100.0*COUNT(DISTINCT company_id)/(SELECT COUNT(*) FROM companies),2) FROM events WHERE event_type='integration_connected';",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-49": {
+    "sql": "SELECT c.industry,COUNT(e.event_id) AS support_tickets,COUNT(DISTINCT c.company_id) AS companies,ROUND(COUNT(e.event_id)::numeric/COUNT(DISTINCT c.company_id),2) AS tickets_per_company FROM companies c LEFT JOIN events e ON e.company_id=c.company_id AND e.event_type='support_ticket' GROUP BY c.industry;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-50": {
+    "sql": "SELECT s.sub_id,s.company_id,COUNT(e.event_id) FILTER(WHERE e.event_type='login') AS logins,COUNT(e.event_id) FILTER(WHERE e.event_type='feature_used') AS feature_events,COUNT(e.event_id) FILTER(WHERE e.event_type='support_ticket') AS support_tickets FROM subscriptions s LEFT JOIN events e ON e.company_id=s.company_id AND e.event_date>=s.end_date-30 AND e.event_date<s.end_date WHERE s.status='churned' AND s.end_date IS NOT NULL GROUP BY s.sub_id,s.company_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-51": {
+    "sql": "WITH u AS (SELECT company_id, COUNT(*) AS users, COUNT(*) FILTER (WHERE is_admin AND status='active') AS admins FROM users GROUP BY company_id),\ne AS (SELECT company_id, COUNT(*) AS events FROM events GROUP BY company_id),\ns AS (SELECT company_id, COUNT(*) AS subscriptions, COUNT(*) FILTER (WHERE status='churned') AS churned, COUNT(*) FILTER (WHERE status='active') AS active, COALESCE(SUM(mrr_idr) FILTER (WHERE status='active'),0) AS active_mrr FROM subscriptions GROUP BY company_id),\nb AS (SELECT c.*, COALESCE(u.users,0) AS users, COALESCE(u.admins,0) AS admins, COALESCE(e.events,0) AS events, COALESCE(s.subscriptions,0) AS subscriptions, COALESCE(s.churned,0) AS churned, COALESCE(s.active,0) AS active, COALESCE(s.active_mrr,0) AS active_mrr FROM companies c LEFT JOIN u USING(company_id) LEFT JOIN e USING(company_id) LEFT JOIN s USING(company_id))\nSELECT CASE WHEN events<20 THEN 'low' ELSE 'other' END AS engagement_band,COUNT(*) AS companies,COUNT(*) FILTER(WHERE churned>0) AS with_churn,ROUND(100.0*COUNT(*) FILTER(WHERE churned>0)/COUNT(*),2) AS churn_company_pct FROM b WHERE subscriptions>0 GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-52": {
+    "sql": "SELECT s.sub_id,COUNT(e.event_id) FILTER(WHERE e.event_date<s.end_date-30) AS previous_30d,COUNT(e.event_id) FILTER(WHERE e.event_date>=s.end_date-30) AS last_30d,COUNT(e.event_id) FILTER(WHERE e.event_date>=s.end_date-30)-COUNT(e.event_id) FILTER(WHERE e.event_date<s.end_date-30) AS event_change FROM subscriptions s LEFT JOIN events e ON e.company_id=s.company_id AND e.event_date>=s.end_date-60 AND e.event_date<s.end_date WHERE s.status='churned' AND s.end_date IS NOT NULL GROUP BY s.sub_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-53": {
+    "sql": "WITH u AS (SELECT company_id, COUNT(*) AS users, COUNT(*) FILTER (WHERE is_admin AND status='active') AS admins FROM users GROUP BY company_id),\ne AS (SELECT company_id, COUNT(*) AS events FROM events GROUP BY company_id),\ns AS (SELECT company_id, COUNT(*) AS subscriptions, COUNT(*) FILTER (WHERE status='churned') AS churned, COUNT(*) FILTER (WHERE status='active') AS active, COALESCE(SUM(mrr_idr) FILTER (WHERE status='active'),0) AS active_mrr FROM subscriptions GROUP BY company_id),\nb AS (SELECT c.*, COALESCE(u.users,0) AS users, COALESCE(u.admins,0) AS admins, COALESCE(e.events,0) AS events, COALESCE(s.subscriptions,0) AS subscriptions, COALESCE(s.churned,0) AS churned, COALESCE(s.active,0) AS active, COALESCE(s.active_mrr,0) AS active_mrr FROM companies c LEFT JOIN u USING(company_id) LEFT JOIN e USING(company_id) LEFT JOIN s USING(company_id))\nSELECT industry,COUNT(*) AS companies,SUM(active_mrr) AS active_mrr FROM b WHERE active_mrr>=1500000 AND events<20 GROUP BY industry;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-54": {
+    "sql": "WITH u AS (SELECT company_id, COUNT(*) AS users, COUNT(*) FILTER (WHERE is_admin AND status='active') AS admins FROM users GROUP BY company_id),\ne AS (SELECT company_id, COUNT(*) AS events FROM events GROUP BY company_id),\ns AS (SELECT company_id, COUNT(*) AS subscriptions, COUNT(*) FILTER (WHERE status='churned') AS churned, COUNT(*) FILTER (WHERE status='active') AS active, COALESCE(SUM(mrr_idr) FILTER (WHERE status='active'),0) AS active_mrr FROM subscriptions GROUP BY company_id),\nb AS (SELECT c.*, COALESCE(u.users,0) AS users, COALESCE(u.admins,0) AS admins, COALESCE(e.events,0) AS events, COALESCE(s.subscriptions,0) AS subscriptions, COALESCE(s.churned,0) AS churned, COALESCE(s.active,0) AS active, COALESCE(s.active_mrr,0) AS active_mrr FROM companies c LEFT JOIN u USING(company_id) LEFT JOIN e USING(company_id) LEFT JOIN s USING(company_id))\nSELECT company_id,active_mrr,events AS event_count FROM b WHERE active_mrr>=1500000 AND events>=30;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-55": {
+    "sql": "WITH u AS (SELECT company_id, COUNT(*) AS users, COUNT(*) FILTER (WHERE is_admin AND status='active') AS admins FROM users GROUP BY company_id),\ne AS (SELECT company_id, COUNT(*) AS events FROM events GROUP BY company_id),\ns AS (SELECT company_id, COUNT(*) AS subscriptions, COUNT(*) FILTER (WHERE status='churned') AS churned, COUNT(*) FILTER (WHERE status='active') AS active, COALESCE(SUM(mrr_idr) FILTER (WHERE status='active'),0) AS active_mrr FROM subscriptions GROUP BY company_id),\nb AS (SELECT c.*, COALESCE(u.users,0) AS users, COALESCE(u.admins,0) AS admins, COALESCE(e.events,0) AS events, COALESCE(s.subscriptions,0) AS subscriptions, COALESCE(s.churned,0) AS churned, COALESCE(s.active,0) AS active, COALESCE(s.active_mrr,0) AS active_mrr FROM companies c LEFT JOIN u USING(company_id) LEFT JOIN e USING(company_id) LEFT JOIN s USING(company_id))\nSELECT CASE WHEN users>=5 THEN '5+' ELSE '0-4' END AS user_band,COUNT(*) AS companies,COUNT(*) FILTER(WHERE active>0) AS with_active,ROUND(100.0*COUNT(*) FILTER(WHERE active>0)/COUNT(*),2) AS active_company_pct FROM b WHERE subscriptions>0 GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-56": {
+    "sql": "WITH u AS (SELECT company_id, COUNT(*) AS users, COUNT(*) FILTER (WHERE is_admin AND status='active') AS admins FROM users GROUP BY company_id),\ne AS (SELECT company_id, COUNT(*) AS events FROM events GROUP BY company_id),\ns AS (SELECT company_id, COUNT(*) AS subscriptions, COUNT(*) FILTER (WHERE status='churned') AS churned, COUNT(*) FILTER (WHERE status='active') AS active, COALESCE(SUM(mrr_idr) FILTER (WHERE status='active'),0) AS active_mrr FROM subscriptions GROUP BY company_id),\nb AS (SELECT c.*, COALESCE(u.users,0) AS users, COALESCE(u.admins,0) AS admins, COALESCE(e.events,0) AS events, COALESCE(s.subscriptions,0) AS subscriptions, COALESCE(s.churned,0) AS churned, COALESCE(s.active,0) AS active, COALESCE(s.active_mrr,0) AS active_mrr FROM companies c LEFT JOIN u USING(company_id) LEFT JOIN e USING(company_id) LEFT JOIN s USING(company_id))\nSELECT s.status,COUNT(*) AS subscriptions,ROUND(AVG(s.mrr_idr),2) AS avg_subscription_mrr,ROUND(AVG(b.users),2) AS avg_company_users,ROUND(AVG(b.events),2) AS avg_company_events FROM subscriptions s JOIN b USING(company_id) WHERE s.status IN ('active','churned') GROUP BY s.status;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-57": {
+    "sql": "WITH u AS (SELECT company_id, COUNT(*) AS users, COUNT(*) FILTER (WHERE is_admin AND status='active') AS admins FROM users GROUP BY company_id),\ne AS (SELECT company_id, COUNT(*) AS events FROM events GROUP BY company_id),\ns AS (SELECT company_id, COUNT(*) AS subscriptions, COUNT(*) FILTER (WHERE status='churned') AS churned, COUNT(*) FILTER (WHERE status='active') AS active, COALESCE(SUM(mrr_idr) FILTER (WHERE status='active'),0) AS active_mrr FROM subscriptions GROUP BY company_id),\nb AS (SELECT c.*, COALESCE(u.users,0) AS users, COALESCE(u.admins,0) AS admins, COALESCE(e.events,0) AS events, COALESCE(s.subscriptions,0) AS subscriptions, COALESCE(s.churned,0) AS churned, COALESCE(s.active,0) AS active, COALESCE(s.active_mrr,0) AS active_mrr FROM companies c LEFT JOIN u USING(company_id) LEFT JOIN e USING(company_id) LEFT JOIN s USING(company_id))\n , flags AS (SELECT company_id,churned>0 AS has_churn,'low_engagement' AS indicator,events<20 AS exposed FROM b WHERE subscriptions>0 UNION ALL SELECT company_id,churned>0,'no_active_admin',admins=0 FROM b WHERE subscriptions>0 UNION ALL SELECT company_id,churned>0,'few_users',users<5 FROM b WHERE subscriptions>0), rates AS (SELECT indicator,COUNT(*) FILTER(WHERE exposed) AS exposed_companies,COUNT(*) FILTER(WHERE NOT exposed) AS other_companies,100.0*COUNT(*) FILTER(WHERE exposed AND has_churn)/NULLIF(COUNT(*) FILTER(WHERE exposed),0) AS exposed_pct,100.0*COUNT(*) FILTER(WHERE NOT exposed AND has_churn)/NULLIF(COUNT(*) FILTER(WHERE NOT exposed),0) AS other_pct FROM flags GROUP BY indicator) SELECT indicator,exposed_companies,other_companies,ROUND(exposed_pct,2) AS exposed_churn_pct,ROUND(other_pct,2) AS other_churn_pct,ROUND(exposed_pct-other_pct,2) AS gap_pp FROM rates;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-58": {
+    "sql": "SELECT 'companies' AS table_name,COUNT(*) AS row_count,COUNT(DISTINCT company_id) AS unique_keys,COUNT(*)-COUNT(DISTINCT company_id) AS duplicate_or_null_keys FROM companies UNION ALL SELECT 'users' AS table_name,COUNT(*) AS row_count,COUNT(DISTINCT user_id) AS unique_keys,COUNT(*)-COUNT(DISTINCT user_id) AS duplicate_or_null_keys FROM users UNION ALL SELECT 'subscriptions' AS table_name,COUNT(*) AS row_count,COUNT(DISTINCT sub_id) AS unique_keys,COUNT(*)-COUNT(DISTINCT sub_id) AS duplicate_or_null_keys FROM subscriptions UNION ALL SELECT 'payments' AS table_name,COUNT(*) AS row_count,COUNT(DISTINCT payment_id) AS unique_keys,COUNT(*)-COUNT(DISTINCT payment_id) AS duplicate_or_null_keys FROM payments UNION ALL SELECT 'events' AS table_name,COUNT(*) AS row_count,COUNT(DISTINCT event_id) AS unique_keys,COUNT(*)-COUNT(DISTINCT event_id) AS duplicate_or_null_keys FROM events;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-59": {
+    "sql": "SELECT 'users.company_id' AS relationship,COUNT(*) AS unmatched FROM users a LEFT JOIN companies b ON a.company_id=b.company_id WHERE a.company_id IS NOT NULL AND b.company_id IS NULL UNION ALL SELECT 'subscriptions.company_id' AS relationship,COUNT(*) AS unmatched FROM subscriptions a LEFT JOIN companies b ON a.company_id=b.company_id WHERE a.company_id IS NOT NULL AND b.company_id IS NULL UNION ALL SELECT 'payments.sub_id' AS relationship,COUNT(*) AS unmatched FROM payments a LEFT JOIN subscriptions b ON a.sub_id=b.sub_id WHERE a.sub_id IS NOT NULL AND b.sub_id IS NULL UNION ALL SELECT 'payments.company_id' AS relationship,COUNT(*) AS unmatched FROM payments a LEFT JOIN companies b ON a.company_id=b.company_id WHERE a.company_id IS NOT NULL AND b.company_id IS NULL UNION ALL SELECT 'events.user_id' AS relationship,COUNT(*) AS unmatched FROM events a LEFT JOIN users b ON a.user_id=b.user_id WHERE a.user_id IS NOT NULL AND b.user_id IS NULL UNION ALL SELECT 'events.company_id' AS relationship,COUNT(*) AS unmatched FROM events a LEFT JOIN companies b ON a.company_id=b.company_id WHERE a.company_id IS NOT NULL AND b.company_id IS NULL;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-60": {
+    "sql": "SELECT 'users.company_id' AS field,COUNT(*) AS null_count FROM users WHERE company_id IS NULL UNION ALL SELECT 'events.company_id',COUNT(*) FROM events WHERE company_id IS NULL UNION ALL SELECT 'subscriptions.end_date',COUNT(*) FROM subscriptions WHERE end_date IS NULL UNION ALL SELECT 'subscriptions.churn_reason',COUNT(*) FROM subscriptions WHERE churn_reason IS NULL;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-61": {
+    "sql": "SELECT 'companies.mrr_idr' AS field,COUNT(*) AS invalid_count FROM companies WHERE mrr_idr IS NULL OR mrr_idr NOT IN (0,500000,1500000,5000000) UNION ALL SELECT 'subscriptions.mrr_idr',COUNT(*) FROM subscriptions WHERE mrr_idr IS NULL OR mrr_idr NOT IN (0,500000,1500000,5000000) UNION ALL SELECT 'payments.amount_idr',COUNT(*) FROM payments WHERE amount_idr IS NULL OR amount_idr NOT IN (500000,1500000,5000000) UNION ALL SELECT 'subscriptions.status',COUNT(*) FROM subscriptions WHERE status IS NULL OR status NOT IN ('active','paused','churned') UNION ALL SELECT 'payments.status',COUNT(*) FROM payments WHERE status IS NULL OR status NOT IN ('success','failed','pending') UNION ALL SELECT 'users.status',COUNT(*) FROM users WHERE status IS NULL OR status NOT IN ('active','inactive','churned');",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-62": {
+    "sql": "SELECT p.payment_id,p.company_id AS payment_company_id,s.company_id AS subscription_company_id FROM payments p JOIN subscriptions s USING(sub_id) WHERE p.company_id IS DISTINCT FROM s.company_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-63": {
+    "sql": "SELECT 'end_before_start' AS issue,COUNT(*) AS row_count FROM subscriptions WHERE end_date<start_date UNION ALL SELECT 'trial_end_before_start',COUNT(*) FROM subscriptions WHERE trial_end<trial_start UNION ALL SELECT 'subscription_before_trial_end',COUNT(*) FROM subscriptions WHERE start_date<trial_end UNION ALL SELECT 'churned_without_end',COUNT(*) FROM subscriptions WHERE status='churned' AND end_date IS NULL;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-64": {
+    "sql": "WITH n AS (SELECT c.company_id,c.mrr_idr,COUNT(DISTINCT s.sub_id) AS s,COUNT(DISTINCT p.payment_id) AS p,COUNT(DISTINCT u.user_id) AS u,COUNT(DISTINCT e.event_id) AS e FROM companies c LEFT JOIN subscriptions s USING(company_id) LEFT JOIN payments p USING(company_id) LEFT JOIN users u USING(company_id) LEFT JOIN events e USING(company_id) GROUP BY c.company_id,c.mrr_idr) SELECT company_id,GREATEST(s,1)*GREATEST(p,1)*GREATEST(u,1)*GREATEST(e,1) AS naive_rows,mrr_idr AS correct_mrr,mrr_idr*GREATEST(s,1)*GREATEST(p,1)*GREATEST(u,1)*GREATEST(e,1) AS naive_mrr FROM n;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-65": {
+    "sql": "SELECT 'users_missing_company' AS issue,COUNT(*) AS affected_rows FROM users WHERE company_id IS NULL UNION ALL SELECT 'events_missing_company',COUNT(*) FROM events WHERE company_id IS NULL UNION ALL SELECT 'payment_company_mismatch',COUNT(*) FROM payments p JOIN subscriptions s USING(sub_id) WHERE p.company_id IS DISTINCT FROM s.company_id UNION ALL SELECT 'event_user_company_mismatch',COUNT(*) FROM events e JOIN users u USING(user_id) WHERE e.company_id IS NOT NULL AND u.company_id IS NOT NULL AND e.company_id<>u.company_id UNION ALL SELECT 'end_before_start',COUNT(*) FROM subscriptions WHERE end_date<start_date UNION ALL SELECT 'churned_without_end',COUNT(*) FROM subscriptions WHERE status='churned' AND end_date IS NULL;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-66": {
+    "sql": "WITH m AS (SELECT DATE_TRUNC('month',payment_date)::date AS month,SUM(amount_idr) AS revenue FROM payments WHERE status='success' GROUP BY 1) SELECT month,revenue,SUM(revenue) OVER(ORDER BY month ROWS UNBOUNDED PRECEDING) AS cumulative_revenue FROM m;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-67": {
+    "sql": "WITH m AS (SELECT DATE_TRUNC('month',payment_date)::date AS month,SUM(amount_idr) AS revenue FROM payments WHERE status='success' GROUP BY 1), cal AS (SELECT GENERATE_SERIES(MIN(month),MAX(month),'1 month'::interval)::date AS month FROM m), x AS (SELECT cal.month,COALESCE(m.revenue,0) AS revenue FROM cal LEFT JOIN m USING(month)), y AS (SELECT *,LAG(revenue) OVER(ORDER BY month) AS previous_revenue FROM x) SELECT month,revenue,previous_revenue,ROUND(100.0*(revenue-previous_revenue)/NULLIF(previous_revenue,0),2) AS growth_pct FROM y;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-68": {
+    "sql": "WITH m AS (SELECT DATE_TRUNC('month',payment_date)::date AS month,SUM(amount_idr) AS revenue FROM payments WHERE status='success' GROUP BY 1), cal AS (SELECT GENERATE_SERIES(MIN(month),MAX(month),'1 month'::interval)::date AS month FROM m), x AS (SELECT cal.month,COALESCE(m.revenue,0) AS revenue FROM cal LEFT JOIN m USING(month)) SELECT month,revenue,SUM(revenue) OVER(ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS rolling_3m_revenue FROM x;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-69": {
+    "sql": "WITH c AS (SELECT company_id,SUM(amount_idr) AS revenue FROM payments WHERE status='success' GROUP BY company_id), r AS (SELECT *,ROW_NUMBER() OVER(ORDER BY revenue DESC,company_id) AS rn FROM c) SELECT SUM(revenue) FILTER(WHERE rn<=10) AS top10_revenue,SUM(revenue) AS total_revenue,ROUND(100.0*SUM(revenue) FILTER(WHERE rn<=10)/NULLIF(SUM(revenue),0),2) AS top10_pct FROM r;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-70": {
+    "sql": "SELECT c.company_id,c.signup_date,MIN(p.payment_date) AS first_payment_date,MIN(p.payment_date)-c.signup_date AS days_to_first_payment FROM companies c LEFT JOIN payments p ON p.company_id=c.company_id AND p.status='success' GROUP BY c.company_id,c.signup_date;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-71": {
+    "sql": "WITH c AS (SELECT company_id,DATE_TRUNC('month',signup_date)::date AS cohort FROM companies), x AS (SELECT c.*,EXISTS(SELECT 1 FROM events e WHERE e.company_id=c.company_id AND e.event_date>=c.cohort+INTERVAL '1 month' AND e.event_date<c.cohort+INTERVAL '2 months') AS retained FROM c WHERE c.cohort+INTERVAL '2 months' <= (SELECT MAX(event_date)+1 FROM events)) SELECT cohort,COUNT(*) AS companies,COUNT(*) FILTER(WHERE retained) AS retained_companies,ROUND(100.0*COUNT(*) FILTER(WHERE retained)/COUNT(*),2) AS retention_pct FROM x GROUP BY cohort;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-72": {
+    "sql": "WITH x AS (SELECT user_id,event_date+event_time AS ts,LAG(event_date+event_time) OVER(PARTITION BY user_id ORDER BY event_date,event_time,event_id) AS previous FROM events) SELECT user_id,COUNT(*) AS gaps,ROUND(AVG(EXTRACT(EPOCH FROM(ts-previous))/3600),2) AS avg_hours,ROUND(MAX(EXTRACT(EPOCH FROM(ts-previous))/3600),2) AS max_hours FROM x WHERE previous IS NOT NULL GROUP BY user_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-73": {
+    "sql": "SELECT EXTRACT(ISODOW FROM event_date)::int AS iso_weekday,EXTRACT(HOUR FROM event_time)::int AS hour,COUNT(*) AS events FROM events GROUP BY 1,2;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-74": {
+    "sql": "WITH u AS (SELECT company_id, COUNT(*) AS users, COUNT(*) FILTER (WHERE is_admin AND status='active') AS admins FROM users GROUP BY company_id),\ne AS (SELECT company_id, COUNT(*) AS events FROM events GROUP BY company_id),\ns AS (SELECT company_id, COUNT(*) AS subscriptions, COUNT(*) FILTER (WHERE status='churned') AS churned, COUNT(*) FILTER (WHERE status='active') AS active, COALESCE(SUM(mrr_idr) FILTER (WHERE status='active'),0) AS active_mrr FROM subscriptions GROUP BY company_id),\nb AS (SELECT c.*, COALESCE(u.users,0) AS users, COALESCE(u.admins,0) AS admins, COALESCE(e.events,0) AS events, COALESCE(s.subscriptions,0) AS subscriptions, COALESCE(s.churned,0) AS churned, COALESCE(s.active,0) AS active, COALESCE(s.active_mrr,0) AS active_mrr FROM companies c LEFT JOIN u USING(company_id) LEFT JOIN e USING(company_id) LEFT JOIN s USING(company_id))\n, ranked AS (SELECT industry,company_id,events,ROW_NUMBER() OVER(PARTITION BY industry ORDER BY events DESC,company_id) AS rank FROM b) SELECT industry,company_id,events,rank FROM ranked WHERE rank<=3;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "DL-75": {
+    "sql": "SELECT CASE WHEN e.company_id IS NULL THEN 'event_company_missing' WHEN u.company_id IS NULL THEN 'user_company_missing' WHEN e.company_id=u.company_id THEN 'matched' ELSE 'mismatch' END AS mapping_status,COUNT(*) AS event_count FROM events e JOIN users u USING(user_id) GROUP BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  }
+}

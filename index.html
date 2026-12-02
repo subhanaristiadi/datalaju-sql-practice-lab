@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datalaju SQL Practice Lab</title>
+<script>
+const themeKey = "datalaju-theme";
+try {
+  if (localStorage.getItem(themeKey) === "dark") {
+    document.documentElement.dataset.theme = "dark";
+  }
+} catch { /* Use the default theme when storage is unavailable. */ }
+</script>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#667085;--line:#dfe5eb;--accent:#136b5b;--accent2:#e5f4ef;--code:#101a24;--danger:#a22b2b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:white;color:var(--ink)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}.topbar{background:#112b2a;color:white;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.dataset-source{margin-top:3px;font-size:12px;color:#c6d9d5}.dataset-source a{color:#d7eee8;text-decoration:underline;text-underline-offset:2px}.dataset-source a:hover{color:#fff}.brand{font-weight:750;font-size:18px}.brand small{display:block;font-size:12px;color:#c6d9d5;font-weight:400}.health{font-size:12px;color:#d9e8e4}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 62px)}aside{padding:18px;border-right:1px solid var(--line);background:#fbfcfd}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.stat{padding:10px;background:white;border:1px solid var(--line);border-radius:10px}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:white;color:var(--ink)}.filters{display:grid;gap:8px;margin-bottom:12px}.exercise-list{display:grid;gap:5px;max-height:calc(100vh - 310px);overflow:auto}.exercise{width:100%;text-align:left;padding:10px;background:transparent;border-color:transparent}.exercise.active{background:var(--accent2);border-color:#b8ddd2}.exercise strong{display:block;font-size:13px}.exercise small{color:var(--muted)}.done{float:right;color:var(--accent)}main{padding:22px;min-width:0;max-width:1500px;width:100%;margin:0 auto}.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:16px}.eyebrow{text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-size:11px;font-weight:750}.hero h1{margin:3px 0 5px;font-size:26px;line-height:1.2}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#edf0f3;font-size:11px;margin:2px 4px 2px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.panel h2{font-size:14px;margin:0 0 8px}.meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.meta-grid p{margin:4px 0}.editor-head,.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;flex-wrap:wrap}.editor{width:100%;min-height:240px;resize:vertical;background:var(--code);color:#e8f0f6;border:1px solid #24384b;border-radius:9px;padding:15px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.result-wrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f5f7f8;position:sticky;top:0}td.null{color:#8a4d00;font-style:italic}.status{padding:10px;border-radius:8px;background:#f3f5f7;margin-top:10px}.status.ok{background:#e5f4ef;color:#155849}.status.bad{background:#fff0f0;color:#8d2525}.row-meta{font-size:12px;color:var(--muted)}.notes{min-height:90px}.footer-actions{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:12px}.hidden{display:none!important}.empty{padding:22px;text-align:center;color:var(--muted)}.warning{border-left:3px solid #d19b35;padding:9px 12px;background:#fff9e9;color:#684c10;border-radius:4px;font-size:12px}
+.schema-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.schema-panel{margin-top:12px}.schema-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.schema-table{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.schema-table h3{font-size:13px;margin:0;padding:10px 12px;background:#edf5f2;color:#174f45}.schema-table ul{list-style:none;padding:8px 12px;margin:0}.schema-table li{padding:4px 0;border-bottom:1px solid #edf0f3;font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.schema-table li:last-child{border-bottom:0}.schema-note{font-size:12px;color:var(--muted);margin-top:10px}@media(max-width:900px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}.exercise-list{max-height:260px}.meta-grid{grid-template-columns:1fr}.hero h1{font-size:22px}}@media(max-width:500px){main{padding:12px}aside{padding:12px}.topbar{padding:12px}.hero{display:block}.stats{grid-template-columns:repeat(3,1fr)}}
+
+/* The control stays recognizable against the header in either theme. */
+.header-tools { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+.theme-toggle {
+  display:inline-flex; align-items:center; gap:8px; flex:none;
+  color:#f1f8f5; background:transparent; border-color:#66817a;
+}
+.theme-toggle:hover { background:#203b35; }
+.theme-track {
+  display:inline-flex; align-items:center; width:28px; height:16px; padding:2px;
+  border:1px solid #a7b7b0; border-radius:20px;
+}
+.theme-track::after {
+  content:""; width:10px; height:10px; border-radius:50%; background:#e3ebe7;
+}
+.theme-toggle[aria-pressed="true"] .theme-track { background:#00d99a; border-color:#00d99a; }
+.theme-toggle[aria-pressed="true"] .theme-track::after { margin-left:auto; background:#041610; }
+.theme-toggle:focus-visible { outline:2px solid #79ffd1; outline-offset:3px; }
+@media (max-width:650px) {
+  .topbar { flex-wrap:wrap; }
+  .header-tools { width:100%; justify-content:space-between; }
+}
+
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#050706; --panel:#111412; --ink:#f0f3f1; --muted:#afb8b2;
+  --line:#343b37; --accent:#00dda0; --accent2:#0e2a20; --code:#070b09;
+  --chrome:#141615; --raised:#202522; --control:#0b0e0c;
+  --control-line:#535e57; --focus:#6bf4bf;
+}
+[data-theme="dark"] body {
+  background:linear-gradient(165deg,#0a1913,transparent 28rem) var(--bg);
+}
+[data-theme="dark"] :is(aside,.topbar) { background:var(--chrome); }
+[data-theme="dark"] .topbar { box-shadow:inset 0 -1px var(--line); }
+[data-theme="dark"] :is(.stat,.schema-table) { background:var(--panel); }
+[data-theme="dark"] :is(button:not(.exercise),input,select,textarea) {
+  background:var(--control); border-color:var(--control-line); color:var(--ink);
+}
+[data-theme="dark"] textarea.editor { background:var(--code); }
+[data-theme="dark"] ::placeholder { color:#9da8a1; opacity:1; }
+[data-theme="dark"] button:not(:disabled):hover { background:var(--raised); }
+[data-theme="dark"] .exercise.active { background:var(--accent2); border-color:#347c60; }
+[data-theme="dark"] button.primary { background:var(--accent); color:#032016; border-color:var(--accent); }
+[data-theme="dark"] button.primary:not(:disabled):hover { background:#4ceab7; }
+[data-theme="dark"] :is(.pill,th,.status,.schema-table h3) { background:var(--raised); }
+[data-theme="dark"] .schema-table h3 { color:#a4f2d2; }
+[data-theme="dark"] .schema-table li { border-color:var(--line); }
+[data-theme="dark"] .warning { background:#282217; color:#efd49b; border-color:#bea05d; }
+[data-theme="dark"] td.null { color:#f2c988; }
+[data-theme="dark"] .status.ok { background:#103124; color:#a6edcc; }
+[data-theme="dark"] .status.bad { background:#341d21; color:#ffb5bc; }
+[data-theme="dark"] :focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+</style></head>
+<body>
+<header class="topbar"><div class="brand">📊 Datalaju SQL Practice Lab<small data-i18n="Cloud SQL learning · PostgreSQL on Neon">Cloud SQL learning · PostgreSQL on Neon</small><small class="dataset-source"><span data-i18n="Dataset Source: ">Dataset Source: </span><a href="https://ngulikdata.com/datasets/datalaju" target="_blank" rel="noopener noreferrer">Ngulikdata</a></small></div><div class="header-tools"><div class="health"><span id="health" role="status" data-i18n="Checking API and database…">Checking API and database…</span> <button id="retryConnection" type="button" hidden data-i18n="Retry connection">Retry connection</button></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span class="theme-track" aria-hidden="true"></span><span data-i18n="Dark mode">Dark mode</span></button>
+</div></header>
+<div class="layout">
+<aside>
+  <div><strong data-i18n="Your learning progress">Your learning progress</strong><div class="muted small" data-i18n="Saved in this browser only">Saved in this browser only</div></div>
+  <div class="stats"><div class="stat"><b id="doneCount">0</b><span data-i18n="Completed">Completed</span></div><div class="stat"><b id="totalCount">75</b><span data-i18n="Exercises">Exercises</span></div><div class="stat"><b id="percent">0%</b><span data-i18n="Progress">Progress</span></div></div>
+  <div class="filters"><input id="search" placeholder="Search exercises…" data-i18n-placeholder="Search exercises…" aria-label="Search exercises" data-i18n-label="Search exercises"><select id="topicFilter" aria-label="Topic"><option value="" data-i18n="All topics">All topics</option></select><select id="difficultyFilter" aria-label="Difficulty"><option value="" data-i18n="All difficulties">All difficulties</option><option value="Beginner" data-i18n="Beginner">Beginner</option><option value="Intermediate" data-i18n="Intermediate">Intermediate</option><option value="Advanced" data-i18n="Advanced">Advanced</option></select><select id="statusFilter" aria-label="Completion status"><option value="" data-i18n="All status">All status</option><option value="todo" data-i18n="Not completed">Not completed</option><option value="done" data-i18n="Completed">Completed</option></select></div>
+  <div id="exerciseList" class="exercise-list"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
+  <div class="footer-actions"><button id="exportBtn" data-i18n="Export progress">Export progress</button><button id="importBtn" data-i18n="Import progress">Import progress</button><button id="resetBtn" data-i18n="Reset progress">Reset progress</button><input id="importFile" class="hidden" type="file" accept="application/json"></div>
+</aside>
+<main>
+  <div class="hero"><div><div class="eyebrow" id="topicLabel">SQL learning path</div><h1 id="title">Loading exercises…</h1><div id="badges"></div></div><div class="footer-actions"><button id="prevBtn" data-i18n="← Previous">← Previous</button><button id="nextBtn" data-i18n="Next →">Next →</button></div></div>
+  <section class="panel"><div class="editor-head"><h2 style="margin:0" data-i18n="Business question">Business question</h2><select id="questionLanguage" aria-label="Business question language" data-i18n-label="Business question language" style="width:auto"><option value="id" lang="id">Bahasa Indonesia</option><option value="en" lang="en">English</option></select></div><p id="question" lang="id" style="margin:0 0 14px"></p><div class="meta-grid"><div><strong data-i18n="Required tables">Required tables</strong><p id="tables" class="muted"></p></div><div><strong data-i18n="Analytical grain">Analytical grain</strong><p id="grain" class="muted"></p></div><div><strong data-i18n="Expected output">Expected output</strong><p id="outputs" class="muted"></p></div></div><div class="warning" style="margin-top:12px" id="limitations"></div><div class="schema-toolbar"><button id="schemaToggle" type="button" aria-expanded="false" data-i18n="View Data Schema">View Data Schema</button></div><div id="schemaPanel" class="schema-panel hidden"><div class="schema-grid" id="schemaGrid"></div><p class="schema-note" data-i18n="Five tables, 7,000 rows. Dates use PostgreSQL date/time types. User names and emails are excluded. NULLs and company mapping mismatches are retained for auditing.">Five tables, 7,000 rows. Dates use PostgreSQL date/time types. User names and emails are excluded. NULLs and company mapping mismatches are retained for auditing.</p></div></section>
+  <section class="panel"><div class="editor-head"><h2 style="margin:0" data-i18n="SQL editor">SQL editor</h2><span class="small muted" data-i18n="Ctrl/⌘ + Enter to run">Ctrl/⌘ + Enter to run</span></div><textarea id="sqlEditor" class="editor" spellcheck="false" aria-label="SQL editor" data-i18n-label="SQL editor" placeholder="Write a PostgreSQL SELECT query…" data-i18n-placeholder="Write a PostgreSQL SELECT query…"></textarea><div class="actions"><button class="primary" id="runBtn" data-i18n="Run query">Run query</button><button id="validateBtn" data-i18n="Validate answer">Validate answer</button><button id="saveBtn" data-i18n="Save answer">Save answer</button><button id="copyBtn" data-i18n="Copy SQL">Copy SQL</button><button id="resetEditorBtn" data-i18n="Reset editor">Reset editor</button><button id="referenceBtn" data-i18n="Reveal reference SQL">Reveal reference SQL</button></div><div id="editorMessage" class="status hidden"></div></section>
+  <section class="panel"><div class="result-head"><h2 style="margin:0" data-i18n="Query results">Query results</h2><span id="resultMeta" class="row-meta" data-i18n="No query executed yet">No query executed yet</span></div><div id="results" class="result-wrap"><div class="empty" data-i18n="Run a query to see actual rows returned by your Datalaju PostgreSQL database on Neon.">Run a query to see actual rows returned by your Datalaju PostgreSQL database on Neon.</div></div><div id="queryStatus" class="status hidden"></div></section>
+  <section class="panel"><h2 data-i18n="Answer validation">Answer validation</h2><p class="muted small" data-i18n="Validation executes your SQL and the trusted server-side reference query independently. Equivalent SQL can pass when its output satisfies the exercise policy.">Validation executes your SQL and the trusted server-side reference query independently. Equivalent SQL can pass when its output satisfies the exercise policy.</p><div id="validationStatus" class="status" data-i18n="Not validated yet.">Not validated yet.</div></section>
+  <section class="panel"><h2 data-i18n="Personal notes">Personal notes</h2><textarea aria-label="Personal notes" data-i18n-label="Personal notes" id="notes" class="notes" placeholder="Record what you learned, mistakes, and business insights…" data-i18n-placeholder="Record what you learned, mistakes, and business insights…"></textarea><div class="actions"><button id="saveNotesBtn" data-i18n="Save notes">Save notes</button><span id="notesStatus" class="muted small"></span></div></section>
+  <p class="muted small" data-i18n="Queries run on PostgreSQL with read-only access to the practice dataset.">Queries run on PostgreSQL with read-only access to the practice dataset.</p>
+</main></div>
+<script src="./i18n.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const themeToggle = $("themeToggle");
+themeToggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
+themeToggle.onclick = () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  try { localStorage.setItem(themeKey, document.documentElement.dataset.theme); } catch {}
+};
+const API_BASE = "https://datalaju-sql-lab-api.onrender.com";
+let exercises=[], currentId=null, progress=loadProgress(), lastSqlById={};
+function loadProgress(){try{return JSON.parse(localStorage.getItem("datalaju-lab-progress-v1")||"{}")}catch{return {}}}
+function persist(){try{localStorage.setItem("datalaju-lab-progress-v1",JSON.stringify(progress))}catch{showStatus("editorMessage",t("Browser storage unavailable. Progress is kept for this session; export it before closing."),"bad")}renderProgress();renderList()}
+function entry(id){if(!progress[id])progress[id]={sql:"",notes:"",completed:false,validation:null};return progress[id]}
+async function api(path, options = {}) {
+  const headers = new Headers(options.headers);
+  if (options.body) headers.set("Content-Type", "application/json");
+  const response = await fetch(API_BASE + path, { signal:AbortSignal.timeout(65000), ...options, headers });
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(t("The API returned an unreadable response. Please retry."));
+  }
+  if (!response.ok) {
+    throw new Error([t(data.error || data.message || `HTTP ${response.status}`), t(data.detail || "")].filter(Boolean).join(" · "));
+  }
+  return data;
+}
+
+let connectionVersion = 0;
+let healthMessage = "Checking API and database…", lastResult = null;
+function setHealth(message){healthMessage=message;$("health").textContent=t(message);}
+function markConnected() {
+  ++connectionVersion;
+  setHealth("● PostgreSQL connected");
+  $("health").style.color = "#b8e6d8";
+  $("retryConnection").hidden = true;
+}
+
+async function checkConnection() {
+  const version = ++connectionVersion;
+  const health = $("health");
+  $("retryConnection").hidden = true;
+  setHealth("Checking API and database…");
+  health.style.color = "";
+  let confirmedOutage = false;
+  try {
+    const response = await fetch(API_BASE + "/health", {cache: "no-store", signal: AbortSignal.timeout(65000)});
+    const data = await response.json();
+    if (response.ok && data.database === "connected") {
+      if (version === connectionVersion) markConnected();
+      return;
+    }
+    confirmedOutage = response.status === 503 && data.database === "unavailable";
+  } catch {
+    // A blocked request or a non-JSON response cannot establish database health.
+  }
+  if (version !== connectionVersion) return;
+  setHealth("Checking the SQL connection…");
+  await new Promise(resolve => setTimeout(resolve, 1500));
+  if (version !== connectionVersion) return;
+  try {
+    const result = await api("/api/query", {
+      method: "POST", body: JSON.stringify({sql: "SELECT 1 AS connected"}),
+      signal: AbortSignal.timeout(65000)
+    });
+    if (result.rows?.[0]?.[0] === 1) {
+      if (version === connectionVersion) markConnected();
+      return;
+    }
+  } catch {
+    // Leave the editor available so a later successful query can restore the status.
+  }
+  if (version !== connectionVersion) return;
+  setHealth(confirmedOutage ? "● Database unavailable" : "● Could not verify the SQL connection");
+  health.style.color = "#ffd6a0";
+  $("retryConnection").hidden = false;
+}
+$("retryConnection").onclick = checkConnection;
+
+async function init(){
+  applyUILanguage();
+  const ready = checkConnection();
+  try {
+    const response = await fetch("./exercises.json", {cache: "no-cache"});
+    if (!response.ok) throw Error();
+    exercises = await response.json();
+    for (const topic of new Set(exercises.map(exercise => exercise.topic))) {
+      $("topicFilter").add(new Option(language()==="en" ? exercises.find(x=>x.topic===topic).topic_en : topic, topic));
+    }
+    selectExercise(exercises[0].id);
+  } catch {
+    $("title").textContent = t("Exercises could not be loaded");
+    $("question").textContent = t("Refresh the page to retry.");
+  }
+  await ready;
+}
+const DATA_SCHEMA = {
+  "companies": {
+    "columns": [
+      "company_id (text)",
+      "name (text)",
+      "industry (text)",
+      "company_size (text)",
+      "country (text)",
+      "city (text)",
+      "acquisition_source (text)",
+      "mrr_idr (integer)",
+      "plan_type (text)",
+      "signup_date (date)"
+    ],
+    "relationships": []
+  },
+  "users": {
+    "columns": [
+      "user_id (text)",
+      "company_id (text)",
+      "role (text)",
+      "signup_date (date)",
+      "last_login_date (date)",
+      "status (text)",
+      "is_admin (boolean)"
+    ],
+    "relationships": [
+      "company_id → companies.company_id"
+    ]
+  },
+  "subscriptions": {
+    "columns": [
+      "sub_id (text)",
+      "company_id (text)",
+      "plan_type (text)",
+      "start_date (date)",
+      "end_date (date)",
+      "mrr_idr (integer)",
+      "status (text)",
+      "trial_start (date)",
+      "trial_end (date)",
+      "churn_reason (text)"
+    ],
+    "relationships": [
+      "company_id → companies.company_id"
+    ]
+  },
+  "payments": {
+    "columns": [
+      "payment_id (text)",
+      "sub_id (text)",
+      "company_id (text)",
+      "amount_idr (integer)",
+      "payment_date (date)",
+      "status (text)",
+      "payment_method (text)",
+      "invoice_number (text)"
+    ],
+    "relationships": [
+      "sub_id → subscriptions.sub_id",
+      "company_id → companies.company_id"
+    ]
+  },
+  "events": {
+    "columns": [
+      "event_id (text)",
+      "user_id (text)",
+      "company_id (text)",
+      "event_type (text)",
+      "event_date (date)",
+      "event_time (time)",
+      "session_id (text)"
+    ],
+    "relationships": [
+      "user_id → users.user_id",
+      "company_id → companies.company_id"
+    ]
+  }
+};
+function renderDataSchema() {
+  const grid = $("schemaGrid"); grid.replaceChildren();
+  Object.entries(DATA_SCHEMA).forEach(([name, table]) => {
+    const card = document.createElement("section"); card.className = "schema-table";
+    const heading = document.createElement("h3"); heading.textContent = name;
+    const list = document.createElement("ul");
+    table.columns.forEach(column => { const li = document.createElement("li"); li.textContent = column; list.append(li); });
+    table.relationships.forEach(rel => { const li = document.createElement("li"); li.textContent = t("Relationship: ") + rel; list.append(li); });
+    card.append(heading, list); grid.append(card);
+  });
+}
+$("schemaToggle").onclick = () => {
+  const panel = $("schemaPanel"); const opening = panel.classList.contains("hidden");
+  panel.classList.toggle("hidden", !opening);
+  $("schemaToggle").textContent = opening ? t("Hide Data Schema") : t("View Data Schema");
+  $("schemaToggle").setAttribute("aria-expanded", String(opening));
+  if (opening && !$("schemaGrid").children.length) renderDataSchema();
+};
+
+function renderProgress(){const done=exercises.filter(x=>entry(x.id).completed).length;$("doneCount").textContent=done;$("totalCount").textContent=exercises.length;$("percent").textContent=exercises.length?Math.round(done/exercises.length*100)+"%":"0%"}
+function renderList(){const q=$("search").value.toLowerCase(),topic=$("topicFilter").value,diff=$("difficultyFilter").value,status=$("statusFilter").value;const list=exercises.filter(x=>(!q||(x.title+" "+(x.title_en||"")+" "+x.business_question+" "+(x.business_question_en||"")+" "+x.id).toLowerCase().includes(q))&&(!topic||x.topic===topic)&&(!diff||x.difficulty===diff)&&(!status||(status==="done")===entry(x.id).completed));$("exerciseList").replaceChildren();if(!list.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=t("No exercises match these filters.");$("exerciseList").append(empty)}list.forEach(x=>{const b=document.createElement("button");b.className="exercise"+(x.id===currentId?" active":"");b.innerHTML=`<strong lang="${titleLanguage(x)}">${escapeHtml(exerciseTitle(x))} ${entry(x.id).completed?'<span class="done">✓</span>':""}</strong><small>${escapeHtml(x.id)} · ${escapeHtml(t(x.difficulty))}</small>`;b.onclick=()=>selectExercise(x.id);$("exerciseList").append(b)});renderProgress()}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const questionLanguage = $("questionLanguage");
+const languageKey = "datalaju-question-language";
+try {
+  if (localStorage.getItem(languageKey) === "en") questionLanguage.value = "en";
+} catch { /* The selector also works without browser storage. */ }
+
+function titleLanguage(exercise) {
+  return questionLanguage.value === "en" && exercise.title_en ? "en" : "id";
+}
+function exerciseTitle(exercise) {
+  return titleLanguage(exercise) === "en" ? exercise.title_en : exercise.title;
+}
+function renderQuestion(exercise) {
+  $("topicLabel").textContent=language()==="en"?exercise.topic_en:exercise.topic;
+  $("grain").textContent=language()==="en"?exercise.analytical_grain_en:exercise.analytical_grain;
+  $("limitations").textContent=language()==="en"?exercise.limitations_en:exercise.limitations;
+  $("title").textContent = exerciseTitle(exercise);
+  $("title").lang = titleLanguage(exercise);
+  const english = questionLanguage.value === "en" && exercise.business_question_en;
+  $("question").lang = english ? "en" : "id";
+  $("question").textContent = english || exercise.business_question;
+}
+questionLanguage.onchange = () => {
+  applyUILanguage();
+  setHealth(healthMessage);
+  if(lastResult)renderResults(lastResult);
+  if(!lastResult && currentId)$("results").firstElementChild.textContent=t("Run a query to see actual rows returned by your Datalaju PostgreSQL database on Neon.");
+  for(const option of $("topicFilter").options){if(option.value){const x=exercises.find(x=>x.topic===option.value);option.textContent=language()==="en"?x.topic_en:x.topic}}
+  const panelOpen=!$("schemaPanel").classList.contains("hidden");$("schemaToggle").textContent=t(panelOpen?"Hide Data Schema":"View Data Schema");
+  if($("schemaGrid").children.length)renderDataSchema();
+  if(currentId){const x=exercises.find(e=>e.id===currentId),p=entry(currentId);$("badges").innerHTML=`<span class="pill">${x.id}</span><span class="pill">${t(x.difficulty)}</span><span class="pill">${t(p.completed?"Completed":"In progress")}</span>`;$("validationStatus").textContent=t(p.validation||"Not validated yet.")}
+  const exercise = exercises.find(item => item.id === currentId);
+  if (exercise) renderQuestion(exercise);
+  renderList();
+  try { localStorage.setItem(languageKey, questionLanguage.value); } catch {}
+};
+function selectExercise(id){if(currentId && currentId!==id){entry(currentId).sql=$("sqlEditor").value;entry(currentId).notes=$("notes").value;persist()}const x=exercises.find(e=>e.id===id);if(!x)return;currentId=id;lastResult=null;const p=entry(id);renderQuestion(x);$("tables").textContent=x.required_tables.join(", ");$("outputs").textContent=x.expected_output.join(", ");$("badges").innerHTML=`<span class="pill">${escapeHtml(x.id)}</span><span class="pill">${escapeHtml(t(x.difficulty))}</span><span class="pill">${p.completed?t("Completed"):t("In progress")}</span>`;$("sqlEditor").value=p.sql||"";$("notes").value=p.notes||"";$("validationStatus").className="status";$("validationStatus").textContent=t(p.validation||"Not validated yet.");$("results").innerHTML=`<div class="empty">${t('Run a query to see actual rows returned by your Datalaju PostgreSQL database on Neon.')}</div>`;$("resultMeta").textContent=t("No query executed yet");$("queryStatus").className="status hidden";$("editorMessage").className="status hidden";$("prevBtn").disabled=exercises.findIndex(e=>e.id===id)===0;$("nextBtn").disabled=exercises.findIndex(e=>e.id===id)===exercises.length-1;renderList()}
+function renderResults(d){lastResult=d;const wrap=$("results");wrap.replaceChildren();if(!d.columns?.length){wrap.innerHTML=`<div class="empty">${t('The query returned no columns.')}</div>`;return}const table=document.createElement("table"),thead=document.createElement("thead"),tr=document.createElement("tr");d.columns.forEach(c=>{const th=document.createElement("th");th.textContent=c;tr.append(th)});thead.append(tr);table.append(thead);const tb=document.createElement("tbody");(d.rows||[]).forEach(row=>{const rr=document.createElement("tr");row.forEach(v=>{const td=document.createElement("td");if(v===null){td.textContent="NULL";td.className="null"}else if(typeof v==="object"){td.textContent=JSON.stringify(v)}else td.textContent=String(v);rr.append(td)});tb.append(rr)});table.append(tb);wrap.append(table);if(!d.rows?.length)wrap.insertAdjacentHTML("beforeend",`<div class="empty">${t('Query executed successfully: zero rows returned.')}</div>`);$("resultMeta").textContent=`${d.row_count} ${language()==="id"?"baris":"rows"} · ${d.column_count} ${language()==="id"?"kolom":"columns"} · ${d.duration_ms} ms${d.truncated?(language()==="id"?" · tampilan dibatasi":" · display truncated"):""}`}
+function showStatus(id,msg,type=""){const e=$(id);e.textContent=msg;e.className="status "+type}
+async function runQuery(validate=false){const exerciseId=currentId;if(!exerciseId)return;const sql=$("sqlEditor").value;if(!sql.trim()){showStatus("queryStatus",t("Enter a SQL query first."),"bad");return}const btn=validate?$("validateBtn"):$("runBtn");btn.disabled=true;showStatus("queryStatus",validate?t("Executing and validating…"):t("Executing query…"));try{if(validate){const d=await api("/api/validate",{method:"POST",body:JSON.stringify({exercise_id:exerciseId,sql})});if(Array.isArray(d.result?.rows))markConnected();if(currentId!==exerciseId)return;renderResults(d.result);showStatus("validationStatus",t(d.validation.message),d.validation.passed?"ok":"bad");const p=entry(currentId);p.sql=sql;p.validation=d.validation.message;if(d.validation.passed)p.completed=true;persist();$("badges").innerHTML=`<span class="pill">${currentId}</span><span class="pill">${t(exercises.find(x=>x.id===currentId).difficulty)}</span><span class="pill">${p.completed?t("Completed"):t("In progress")}</span>`;showStatus("queryStatus",t("Query executed. Validation result is shown separately."), "ok")}else{const d=await api("/api/query",{method:"POST",body:JSON.stringify({sql})});if(Array.isArray(d.rows))markConnected();if(currentId!==exerciseId)return;renderResults(d);showStatus("queryStatus",d.truncated?t("Query succeeded, but displayed rows are truncated."):t("Query executed successfully."), "ok");entry(currentId).sql=sql;persist()}}catch(e){if(currentId!==exerciseId)return;showStatus("queryStatus",e.message,"bad");if(validate)showStatus("validationStatus",t("Validation could not be completed: ")+e.message,"bad")}finally{btn.disabled=false}}
+$("runBtn").onclick=()=>runQuery(false);$("validateBtn").onclick=()=>runQuery(true);$("sqlEditor").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();runQuery(false)}});$("search").oninput=renderList;$("topicFilter").onchange=renderList;$("difficultyFilter").onchange=renderList;$("statusFilter").onchange=renderList;
+$("saveBtn").onclick=()=>{entry(currentId).sql=$("sqlEditor").value;persist();showStatus("editorMessage",t("SQL answer saved in this browser."),"ok")};
+$("saveNotesBtn").onclick=()=>{entry(currentId).notes=$("notes").value;persist();$("notesStatus").textContent=t("Saved locally.")};
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("sqlEditor").value);showStatus("editorMessage",t("SQL copied."),"ok")}catch{showStatus("editorMessage",t("Clipboard access unavailable; select and copy the SQL manually."),"bad")}};
+$("resetEditorBtn").onclick=()=>{if(confirm(t("Clear the current editor? Saved answer and notes will remain.")))$("sqlEditor").value=""};
+$("referenceBtn").onclick=async()=>{const exerciseId=currentId;if(!exerciseId||!confirm(t("Reveal the reference SQL for this exercise?")))return;try{const d=await api(`/api/exercises/${encodeURIComponent(exerciseId)}/reference`);if(currentId!==exerciseId)return;$("sqlEditor").value=d.sql;showStatus("editorMessage",t("Reference SQL revealed. Try to solve the exercise before using it next time."),"ok")}catch(e){showStatus("editorMessage",e.message,"bad")}};
+$("prevBtn").onclick=()=>{const i=exercises.findIndex(e=>e.id===currentId);if(i>0)selectExercise(exercises[i-1].id)};$("nextBtn").onclick=()=>{const i=exercises.findIndex(e=>e.id===currentId);if(i<exercises.length-1)selectExercise(exercises[i+1].id)};
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({version:1,progress},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="datalaju-progress.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.version!==1||!data.progress||typeof data.progress!=="object"||Array.isArray(data.progress))throw Error(t("Unsupported or invalid progress file."));const valid={};for(const [id,p] of Object.entries(data.progress)){if(!exercises.some(x=>x.id===id)||!p||typeof p!=="object"||typeof p.sql!=="string"||typeof p.notes!=="string"||typeof p.completed!=="boolean")continue;valid[id]={sql:p.sql.slice(0,20000),notes:p.notes.slice(0,10000),completed:p.completed,validation:typeof p.validation==="string"?p.validation.slice(0,500):null}}if(!confirm((language()==="id"?`Impor progres ${Object.keys(valid).length} soal? Ini mengganti progres saat ini.`:`Import progress for ${Object.keys(valid).length} known exercises? This replaces current progress.`)))return;progress=valid;persist();selectExercise(currentId);alert(t("Progress imported."))}catch(err){alert(t("Import failed: ")+err.message)}finally{e.target.value=""}};
+$("resetBtn").onclick=()=>{if(confirm(t("Permanently clear all saved answers, notes, and completion status in this browser?"))){progress={};persist();selectExercise(currentId)}};
+init();
+</script></body></html>
