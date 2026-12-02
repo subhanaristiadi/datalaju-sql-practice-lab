@@ -317,6 +317,7 @@ function renderQuestion(exercise) {
 questionLanguage.onchange = () => {
   applyUILanguage();
   setHealth(healthMessage);
+  for(const id of ["queryStatus","editorMessage","notesStatus"]){const el=$(id);const key=Object.keys(UI_ID).find(key=>UI_ID[key]===el.textContent)||el.textContent;el.textContent=t(key)}
   if(lastResult)renderResults(lastResult);
   if(!lastResult && currentId)$("results").firstElementChild.textContent=t("Run a query to see actual rows returned by your Datalaju PostgreSQL database on Neon.");
   for(const option of $("topicFilter").options){if(option.value){const x=exercises.find(x=>x.topic===option.value);option.textContent=language()==="en"?x.topic_en:x.topic}}
